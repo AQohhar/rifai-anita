@@ -574,7 +574,6 @@ function GiftSection() {
           </Reveal>
         </div>
         <p className="gift-thanks">Terima kasih atas doa, kasih, dan perhatian Anda.</p>
-        <p className="gift-brand-credit">Logo BCA merupakan merek terdaftar milik PT Bank Central Asia Tbk. <a href="https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/brand-assets" target="_blank" rel="noreferrer">Sumber: BCA Brand Assets.</a></p>
       </div>
     </section>
   );
@@ -721,7 +720,11 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
               <p className="closing-names">Ahmad Rifa&apos;i <span>&amp;</span> Anitalia Sukma Permata Sari</p>
             </Reveal>
           </div>
-          <footer className="site-footer"><span>27 DESEMBER 2026</span><span>SEMARANG, JAWA TENGAH</span></footer>
+          <footer className="site-footer">
+            <span>27 DESEMBER 2026</span>
+            <span>SEMARANG, JAWA TENGAH</span>
+            <small className="site-credit">Logo BCA: PT Bank Central Asia Tbk · <a href="https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/brand-assets" target="_blank" rel="noreferrer">BCA Brand Assets</a></small>
+          </footer>
         </section>
       </main>
       {lightboxIndex !== null && <Lightbox index={lightboxIndex} onClose={closeLightbox} onChange={changeLightboxPhoto} />}

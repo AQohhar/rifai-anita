@@ -2691,10 +2691,10 @@ a:focus-visible {
 
 .couple-profile-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 102px;
+  grid-template-columns: minmax(0, 1fr) 116px;
   align-items: center;
-  gap: clamp(14px, 1.5vw, 18px);
-  min-height: 210px;
+  gap: clamp(12px, 1.4vw, 16px);
+  min-height: 204px;
 }
 
 .couple-profile-copy {
@@ -2734,8 +2734,8 @@ a:focus-visible {
 
 .couple-portrait-set {
   position: relative;
-  width: 102px;
-  height: 150px;
+  width: 116px;
+  height: 174px;
   justify-self: end;
 }
 
@@ -2755,7 +2755,7 @@ a:focus-visible {
 
 .couple-portrait-set--groom .couple-portrait,
 .couple-portrait-set--bride .couple-portrait--1 {
-  inset: 0 7px;
+  inset: 0 5px;
   border-radius: 58px 58px 2px 2px;
 }
 
@@ -2985,26 +2985,26 @@ a:focus-visible {
   object-fit: contain;
 }
 
-.gift-brand-credit {
-  max-width: 720px;
-  margin: 24px auto 0;
-  color: rgba(248, 248, 243, 0.58);
-  font-size: 10px;
-  line-height: 1.6;
-  text-align: center;
+.site-credit {
+  flex: 1 0 100%;
+  color: rgba(248, 248, 243, 0.42);
+  font-size: 8px;
+  letter-spacing: 0.025em;
+  line-height: 1.5;
+  text-align: right;
 }
 
-.gift-brand-credit a {
-  color: var(--copper-soft);
+.site-credit a {
+  color: inherit;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 2px;
 }
 
 @media (max-width: 760px) {
   .couple-profile-row {
-    grid-template-columns: minmax(0, 1fr) 90px;
-    min-height: 174px;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 104px;
+    min-height: 184px;
+    gap: 10px;
   }
 
   .couple-profile-copy .couple-name,
@@ -3018,13 +3018,13 @@ a:focus-visible {
   }
 
   .couple-portrait-set {
-    width: 90px;
-    height: 140px;
+    width: 104px;
+    height: 160px;
   }
 
   .couple-portrait-set--groom .couple-portrait,
   .couple-portrait-set--bride .couple-portrait--1 {
-    inset: 0 5px;
+    inset: 0 4px;
   }
 
   .gallery-featured {
@@ -3048,9 +3048,9 @@ a:focus-visible {
 
 @media (max-width: 360px) {
   .couple-profile-row {
-    grid-template-columns: minmax(0, 1fr) 76px;
-    min-height: 162px;
-    gap: 9px;
+    grid-template-columns: minmax(0, 1fr) 86px;
+    min-height: 170px;
+    gap: 8px;
   }
 
   .couple-card {
@@ -3065,8 +3065,8 @@ a:focus-visible {
   }
 
   .couple-portrait-set {
-    width: 76px;
-    height: 124px;
+    width: 86px;
+    height: 136px;
   }
 
   .gallery-featured {
