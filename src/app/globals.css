@@ -107,7 +107,7 @@ a:focus-visible {
 }
 
 .cover-image {
-  z-index: -3;
+  z-index: 0;
 }
 
 .cover-photo {
@@ -118,14 +118,14 @@ a:focus-visible {
 }
 
 .cover-shade {
-  z-index: -2;
+  z-index: 1;
   background:
     linear-gradient(180deg, rgba(10, 20, 17, 0.66) 0%, rgba(10, 20, 17, 0.08) 28%, rgba(10, 20, 17, 0.27) 52%, rgba(10, 20, 17, 0.86) 100%),
     linear-gradient(90deg, rgba(11, 23, 19, 0.3), transparent 28%, transparent 72%, rgba(11, 23, 19, 0.3));
 }
 
 .cover-frame {
-  z-index: 1;
+  z-index: 2;
   inset: clamp(13px, 2.4vw, 30px);
   border: 1px solid rgba(221, 190, 163, 0.64);
   pointer-events: none;
@@ -155,7 +155,7 @@ a:focus-visible {
 
 .cover-topline {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: clamp(27px, 5.2vh, 54px);
   right: clamp(32px, 6vw, 82px);
   left: clamp(32px, 6vw, 82px);
@@ -218,7 +218,7 @@ a:focus-visible {
 
 .cover-copy {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: min(82vw, 820px);
   margin-top: 24px;
   text-align: center;
@@ -344,7 +344,7 @@ a:focus-visible {
 
 .cover-side {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 50%;
   margin: 0;
   color: rgba(255, 253, 248, 0.72);
@@ -365,7 +365,7 @@ a:focus-visible {
 
 .cover-bottom-note {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   bottom: clamp(32px, 6vh, 58px);
   margin: 0;
   color: rgba(255, 253, 248, 0.76);
