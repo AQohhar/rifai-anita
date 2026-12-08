@@ -2753,26 +2753,10 @@ a:focus-visible {
   object-position: center 32%;
 }
 
-.couple-portrait-set--groom .couple-portrait {
+.couple-portrait-set--groom .couple-portrait,
+.couple-portrait-set--bride .couple-portrait--1 {
   inset: 0 7px;
   border-radius: 58px 58px 2px 2px;
-}
-
-.couple-portrait-set--bride .couple-portrait {
-  width: 69px;
-  height: 112px;
-  border-radius: 48px 48px 2px 2px;
-}
-
-.couple-portrait-set--bride .couple-portrait--1 {
-  top: 0;
-  left: 0;
-  z-index: 1;
-}
-
-.couple-portrait-set--bride .couple-portrait--2 {
-  right: 0;
-  bottom: 0;
 }
 
 .gallery-showcase {
@@ -3038,14 +3022,9 @@ a:focus-visible {
     height: 140px;
   }
 
-  .couple-portrait-set--groom .couple-portrait {
+  .couple-portrait-set--groom .couple-portrait,
+  .couple-portrait-set--bride .couple-portrait--1 {
     inset: 0 5px;
-  }
-
-  .couple-portrait-set--bride .couple-portrait {
-    width: 64px;
-    height: 105px;
-    border-width: 2px;
   }
 
   .gallery-featured {
@@ -3088,11 +3067,6 @@ a:focus-visible {
   .couple-portrait-set {
     width: 76px;
     height: 124px;
-  }
-
-  .couple-portrait-set--bride .couple-portrait {
-    width: 55px;
-    height: 91px;
   }
 
   .gallery-featured {
