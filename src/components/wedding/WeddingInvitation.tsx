@@ -10,66 +10,16 @@ const venueAddress = "Jl. Soekarno-Hatta No. 49, Ngemple, Bawen, Kabupaten Semar
 const verseArabic = "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ";
 const verseTranslation = "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.";
 
-function escapeCalendarText(value: string) {
-  return value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-}
-
-function downloadCalendarFile() {
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const description = escapeCalendarText(`Akad Nikah pukul 08.00 WIB dan Resepsi Nikah pukul 10.00–12.00 WIB.\n${venueName}\n${venueAddress}\nPeta lokasi: ${mapUrl}`);
-  const location = escapeCalendarText(`${venueName}, ${venueAddress}`);
-  const events = [
-    [
-      "BEGIN:VEVENT",
-      "UID:ahmad-anitalia-akad-20261227@ahmad-anitalia-2026",
-      `DTSTAMP:${stamp}`,
-      "DTSTART:20261227T010000Z",
-      "DTEND:20261227T020000Z",
-      "SUMMARY:Akad Nikah — Ahmad Rifa'i & Anitalia",
-      `DESCRIPTION:${description}`,
-      `LOCATION:${location}`,
-      `URL:${mapUrl}`,
-      "BEGIN:VALARM",
-      "TRIGGER:-P1D",
-      "ACTION:DISPLAY",
-      "DESCRIPTION:Besok akad nikah Ahmad & Anitalia",
-      "END:VALARM",
-      "END:VEVENT",
-    ].join("\r\n"),
-    [
-      "BEGIN:VEVENT",
-      "UID:ahmad-anitalia-resepsi-20261227@ahmad-anitalia-2026",
-      `DTSTAMP:${stamp}`,
-      "DTSTART:20261227T030000Z",
-      "DTEND:20261227T050000Z",
-      "SUMMARY:Resepsi Nikah — Ahmad Rifa'i & Anitalia",
-      `DESCRIPTION:${description}`,
-      `LOCATION:${location}`,
-      `URL:${mapUrl}`,
-      "BEGIN:VALARM",
-      "TRIGGER:-P1D",
-      "ACTION:DISPLAY",
-      "DESCRIPTION:Besok resepsi Ahmad & Anitalia",
-      "END:VALARM",
-      "END:VEVENT",
-    ].join("\r\n"),
-  ];
-  const calendar = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Ahmad Rifa'i & Anitalia//Undangan Pernikahan//ID",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    ...events,
-    "END:VCALENDAR",
-  ].join("\r\n");
-  const fileUrl = URL.createObjectURL(new Blob([calendar], { type: "text/calendar;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = fileUrl;
-  link.download = "Ahmad-Rifai-Anitalia-Kalender.ics";
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1_000);
-}
+const googleCalendarParams = new URLSearchParams({
+  action: "TEMPLATE",
+  text: "Akad & Resepsi Pernikahan — Ahmad Rifa'i & Anitalia",
+  dates: "20261227T010000Z/20261227T050000Z",
+  stz: "Asia/Jakarta",
+  etz: "Asia/Jakarta",
+  details: `Akad Nikah: Minggu, 27 Desember 2026 pukul 08.00 WIB.\nResepsi Nikah: Minggu, 27 Desember 2026 pukul 10.00–12.00 WIB.\n\n${venueName}\n${venueAddress}\nPeta lokasi: ${mapUrl}`,
+  location: `${venueName}, ${venueAddress}`,
+});
+const googleCalendarUrl = `https://calendar.google.com/calendar/r/eventedit?${googleCalendarParams.toString()}`;
 
 const galleryImages = [
   { src: "/wedding/DSCF0044.jpg", alt: "Potret pasangan dengan dekorasi bunga" },
@@ -323,27 +273,13 @@ function EventCard({ number, title, time, note }: { number: string; title: strin
 }
 
 function CalendarAction() {
-  const [downloaded, setDownloaded] = useState(false);
-  const resetTimer = useRef<number | null>(null);
-
-  useEffect(() => () => {
-    if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
-  }, []);
-
-  const saveCalendar = () => {
-    downloadCalendarFile();
-    setDownloaded(true);
-    if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
-    resetTimer.current = window.setTimeout(() => setDownloaded(false), 3_000);
-  };
-
   return (
     <Reveal className="calendar-action">
-      <button className="calendar-button" type="button" onClick={saveCalendar} aria-label="Simpan akad dan resepsi ke kalender dengan pengingat sehari sebelumnya">
+      <a className="calendar-button" href={googleCalendarUrl} target="_blank" rel="noopener noreferrer" aria-label="Tambahkan akad dan resepsi ke Google Calendar">
         <span className="calendar-button-icon"><Icon name="calendar" /></span>
-        <span className="calendar-button-copy"><strong>{downloaded ? "File kalender berhasil diunduh" : "Ingatkan saya di kalender"}</strong><small>Akad &amp; resepsi · pengingat sehari sebelumnya</small></span>
+        <span className="calendar-button-copy"><strong>Tambahkan ke Google Calendar</strong><small>Akad 08.00 · resepsi 10.00–12.00 WIB</small></span>
         <Icon name="next" className="calendar-button-arrow" />
-      </button>
+      </a>
     </Reveal>
   );
 }

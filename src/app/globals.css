@@ -2365,6 +2365,7 @@ a:focus-visible {
   color: var(--forest);
   background: rgba(255, 254, 250, 0.72);
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
 }
