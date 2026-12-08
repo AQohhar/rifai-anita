@@ -394,7 +394,6 @@ function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => 
         </div>
         <div className="lightbox-controls">
           <button type="button" className="lightbox-control" onClick={previous} aria-label="Lihat foto sebelumnya"><span>Sebelumnya</span></button>
-          <p className="lightbox-caption">{image.alt}<span>{String(index + 1).padStart(2, "0")} / {String(galleryImages.length).padStart(2, "0")}</span></p>
           <button type="button" className="lightbox-control lightbox-control--next" onClick={next} aria-label="Lihat foto berikutnya"><span>Berikutnya</span></button>
         </div>
       </div>
@@ -437,19 +436,10 @@ function GallerySection({
           <Reveal className="gallery-feature-reveal">
             <button className="gallery-featured" type="button" onClick={() => onOpen(selectedIndex)} aria-label={`Buka foto ${selectedIndex + 1}: ${image.alt}`}>
               <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 760px) 92vw, (max-width: 1200px) 74vw, 62vw" className="gallery-featured-image" />
-              <span className="gallery-featured-shade" aria-hidden="true" />
-              <span className="gallery-featured-meta" aria-hidden="true">
-                <span>KOLEKSI POTRET · {String(selectedIndex + 1).padStart(2, "0")} / {String(galleryImages.length).padStart(2, "0")}</span>
-                <strong>{image.alt}</strong>
-              </span>
               <span className="gallery-featured-open" aria-hidden="true"><Icon name="spark" /></span>
             </button>
           </Reveal>
           <div className="gallery-selection-row">
-            <div className="gallery-selection-copy" aria-live="polite">
-              <span className="gallery-selection-label">SEDANG DILIHAT</span>
-              <h3>{image.alt}</h3>
-            </div>
             <div className="gallery-selection-controls" aria-label="Navigasi foto galeri">
               <button type="button" onClick={previous} aria-label="Pilih foto sebelumnya"><Icon name="previous" /></button>
               <button type="button" onClick={next} aria-label="Pilih foto berikutnya"><Icon name="next" /></button>
@@ -469,7 +459,6 @@ function GallerySection({
                 <span className="gallery-thumbnail-image">
                   <Image src={item.src} alt="" fill unoptimized sizes="104px" className="gallery-thumbnail-photo" loading="lazy" />
                 </span>
-                <span className="gallery-thumbnail-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               </button>
             ))}
           </div>
@@ -676,7 +665,6 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
                   side="bride"
                   portraits={[
                     { src: "/wedding/DSCF0117.jpg", alt: "Potret Anitalia dalam busana putih" },
-                    { src: "/wedding/HMZ01617.JPG", alt: "Potret Anitalia di ruang bernuansa hangat" },
                   ]}
                   parents={<>Putri dari<br /><strong>Bapak Badrus Soleh (Alm.)</strong><br />&amp; <strong>Ibu Hj. Nur Hidayah</strong></>}
                 />
