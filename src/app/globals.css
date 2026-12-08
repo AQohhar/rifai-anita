@@ -1640,6 +1640,18 @@ a:focus-visible {
   }
 }
 
+@media (min-width: 761px) and (max-width: 1050px) {
+  .couple-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .couple-card {
+    min-height: 0;
+    padding: 34px 28px;
+  }
+}
+
 @media (min-width: 720px) {
   .gallery-grid {
     columns: 3;
@@ -2210,5 +2222,464 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.header-tools {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-tools .header-date {
+  min-width: 0;
+}
+
+.music-toggle {
+  display: inline-flex;
+  min-width: 42px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(35, 57, 47, 0.17);
+  border-radius: 999px;
+  color: var(--forest);
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.music-toggle:hover,
+.music-toggle[aria-pressed="true"] {
+  border-color: var(--forest);
+  color: #fffdf8;
+  background: var(--forest);
+}
+
+.music-toggle svg {
+  width: 16px;
+  height: 16px;
+  color: var(--copper);
+}
+
+.music-toggle[aria-pressed="true"] svg {
+  color: var(--copper-soft);
+}
+
+.music-toggle-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.music-toggle:focus-visible,
+.calendar-button:focus-visible,
+.gallery-card:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+.wedding-audio {
+  display: none;
+}
+
+.couple-card--groom .couple-name,
+.couple-card--bride .couple-name {
+  font-size: clamp(1.8rem, 2.7vw, 2.2rem);
+  line-height: 1.08;
+  width: calc(100% + 28px);
+  max-width: none;
+  margin-left: -14px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.couple-degree {
+  font-size: inherit;
+  font-weight: inherit;
+  white-space: normal;
+}
+
+.verse-section {
+  padding: 84px 0;
+  background: #f3f1e8;
+}
+
+.verse-shell {
+  max-width: 920px;
+}
+
+.verse-panel {
+  position: relative;
+  padding: clamp(34px, 6vw, 68px) clamp(22px, 7vw, 86px);
+  border: 1px solid rgba(28, 48, 41, 0.14);
+  background: rgba(255, 254, 250, 0.63);
+  text-align: center;
+}
+
+.verse-arabic {
+  max-width: 760px;
+  margin: 36px auto 24px;
+  color: var(--forest);
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+  line-height: 2.05;
+  text-align: center;
+}
+
+.verse-ornament {
+  color: var(--copper);
+  font-size: 13px;
+}
+
+.verse-translation {
+  max-width: 700px;
+  margin: 17px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.verse-reference {
+  margin: 25px 0 0;
+  color: var(--copper);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.calendar-action {
+  width: min(100%, 760px);
+  margin: 18px auto 0;
+}
+
+.calendar-button {
+  display: flex;
+  width: 100%;
+  min-height: 76px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 19px;
+  border: 1px solid rgba(221, 190, 163, 0.55);
+  color: var(--forest);
+  background: rgba(255, 254, 250, 0.72);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.calendar-button:hover {
+  border-color: rgba(197, 143, 108, 0.7);
+  background: #fffefa;
+  transform: translateY(-1px);
+}
+
+.calendar-button-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(197, 143, 108, 0.5);
+  color: var(--copper);
+}
+
+.calendar-button-icon svg,
+.calendar-button-arrow {
+  width: 18px;
+  height: 18px;
+}
+
+.calendar-button-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.calendar-button-copy strong {
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.calendar-button-copy small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.calendar-button-arrow {
+  flex: 0 0 auto;
+  color: var(--copper);
+}
+
+.gallery-grid--preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  columns: unset;
+  gap: 16px;
+}
+
+.gallery-grid--preview .gallery-reveal {
+  min-width: 0;
+  display: block;
+  margin: 0;
+  break-inside: auto;
+}
+
+.gallery-grid--preview .gallery-card {
+  width: 100%;
+  aspect-ratio: 0.83;
+  border-radius: 2px;
+}
+
+.gallery-grid--preview .gallery-card--teaser .gallery-image {
+  filter: blur(4px) saturate(0.74);
+  transform: scale(1.07);
+}
+
+.gallery-grid--preview .gallery-card--teaser::after {
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(145deg, rgba(13, 42, 63, 0.18), rgba(8, 35, 54, 0.52));
+  opacity: 1;
+}
+
+.gallery-teaser-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px;
+  color: #fffdf8;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.gallery-teaser-count {
+  color: #fffdf8;
+  font-family: "PlayfairDisplay", Georgia, serif;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.gallery-grid--preview .gallery-note {
+  margin: 21px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.account-card {
+  min-height: 250px;
+  border: 1px solid rgba(183, 211, 236, 0.48);
+  border-radius: 18px;
+  color: #f8fbff;
+  background:
+    radial-gradient(ellipse at 88% 4%, rgba(76, 137, 190, 0.24), transparent 45%),
+    linear-gradient(128deg, #164a79 0%, #0c3b68 50%, #082c50 100%);
+  box-shadow: 0 16px 38px rgba(8, 41, 73, 0.21);
+}
+
+.account-card::before,
+.account-card::after {
+  border-color: rgba(186, 216, 240, 0.13);
+}
+
+.account-role,
+.account-number-label,
+.account-holder > span {
+  color: rgba(245, 249, 253, 0.62);
+}
+
+.account-bank,
+.account-holder strong {
+  color: #f8fbff;
+}
+
+.account-bank-mark {
+  color: #f8fbff;
+}
+
+.account-chip {
+  position: relative;
+  display: block;
+  width: 39px;
+  height: 28px;
+  overflow: hidden;
+  margin-top: 22px;
+  border: 1px solid rgba(123, 96, 35, 0.42);
+  border-radius: 6px;
+  background: linear-gradient(140deg, #ffd563 0%, #dda62e 54%, #f5cd64 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.44);
+}
+
+.account-chip i,
+.account-chip b {
+  position: absolute;
+  display: block;
+  content: "";
+}
+
+.account-chip i {
+  inset: 0 31%;
+  border-right: 1px solid rgba(112, 82, 25, 0.5);
+  border-left: 1px solid rgba(112, 82, 25, 0.5);
+}
+
+.account-chip b {
+  top: 36%;
+  right: 0;
+  left: 0;
+  height: 27%;
+  border-top: 1px solid rgba(112, 82, 25, 0.5);
+  border-bottom: 1px solid rgba(112, 82, 25, 0.5);
+}
+
+.account-number-group {
+  margin: 17px 0 22px;
+}
+
+.account-number-label,
+.account-holder > span {
+  color: rgba(245, 249, 253, 0.58);
+}
+
+.account-number {
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.account-copy {
+  border-color: rgba(226, 239, 250, 0.37);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.account-copy:hover {
+  border-color: rgba(255, 255, 255, 0.86);
+  color: #103d68;
+  background: #f4f8fc;
+}
+
+@media (max-width: 760px) {
+  .header-tools {
+    gap: 8px;
+  }
+
+  .header-tools .header-date {
+    font-size: 8px;
+    letter-spacing: 0.13em;
+  }
+
+  .music-toggle {
+    width: 37px;
+    min-width: 37px;
+    min-height: 37px;
+    padding: 0;
+  }
+
+  .music-toggle-label {
+    display: none;
+  }
+
+  .couple-card--groom .couple-name,
+  .couple-card--bride .couple-name {
+    font-size: clamp(1.1rem, 5.5vw, 1.3rem);
+    line-height: 1.12;
+  }
+
+  .verse-section {
+    padding: 62px 0;
+  }
+
+  .verse-panel {
+    padding: 34px 22px;
+  }
+
+  .verse-arabic {
+    margin: 26px auto 18px;
+    font-size: clamp(1.55rem, 7.1vw, 2.1rem);
+    line-height: 2;
+  }
+
+  .verse-translation {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .calendar-button {
+    min-height: 70px;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .calendar-button-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .calendar-button-copy strong {
+    font-size: 12px;
+  }
+
+  .calendar-button-copy small {
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .gallery-grid--preview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    columns: unset;
+    gap: 10px;
+  }
+
+  .gallery-grid--preview .gallery-reveal:nth-child(n + 3) {
+    display: block;
+  }
+
+  .gallery-grid--preview .gallery-card {
+    aspect-ratio: 0.82;
+  }
+
+  .gallery-teaser-overlay {
+    font-size: 9px;
+    letter-spacing: 0.07em;
+  }
+
+  .gallery-teaser-count {
+    font-size: 24px;
+  }
+
+  .gallery-grid--preview .gallery-note {
+    max-width: 340px;
+    font-size: 10px;
+  }
+
+  .account-card {
+    min-height: 240px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .header-tools .header-date {
+    display: none;
   }
 }

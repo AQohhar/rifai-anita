@@ -47,4 +47,6 @@ next-env.d.ts
 /public/*
 !/public/wedding/
 !/public/wedding/**
+!/public/music/
+!/public/music/**
 !/public/favicon.ico

@@ -11,6 +11,7 @@ const keepAtRoot = new Set([
   "font",
   "index.html",
   "index.txt",
+  "music",
   "robots.txt",
   "sitemap.xml",
   "wedding",

@@ -5,6 +5,71 @@ import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "re
 
 const weddingDate = new Date("2026-12-27T08:00:00+07:00").getTime();
 const mapUrl = "https://maps.app.goo.gl/L9G3AuZfgRUU8HW17";
+const venueName = "Bale Agung, Dusun Semilir";
+const venueAddress = "Jl. Soekarno-Hatta No. 49, Ngemple, Bawen, Kabupaten Semarang, Jawa Tengah 50661";
+const verseArabic = "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ";
+const verseTranslation = "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.";
+
+function escapeCalendarText(value: string) {
+  return value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+}
+
+function downloadCalendarFile() {
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const description = escapeCalendarText(`Akad Nikah pukul 08.00 WIB dan Resepsi Nikah pukul 10.00–12.00 WIB.\n${venueName}\n${venueAddress}\nPeta lokasi: ${mapUrl}`);
+  const location = escapeCalendarText(`${venueName}, ${venueAddress}`);
+  const events = [
+    [
+      "BEGIN:VEVENT",
+      "UID:ahmad-anitalia-akad-20261227@ahmad-anitalia-2026",
+      `DTSTAMP:${stamp}`,
+      "DTSTART:20261227T010000Z",
+      "DTEND:20261227T020000Z",
+      "SUMMARY:Akad Nikah — Ahmad Rifa'i & Anitalia",
+      `DESCRIPTION:${description}`,
+      `LOCATION:${location}`,
+      `URL:${mapUrl}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-P1D",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Besok akad nikah Ahmad & Anitalia",
+      "END:VALARM",
+      "END:VEVENT",
+    ].join("\r\n"),
+    [
+      "BEGIN:VEVENT",
+      "UID:ahmad-anitalia-resepsi-20261227@ahmad-anitalia-2026",
+      `DTSTAMP:${stamp}`,
+      "DTSTART:20261227T030000Z",
+      "DTEND:20261227T050000Z",
+      "SUMMARY:Resepsi Nikah — Ahmad Rifa'i & Anitalia",
+      `DESCRIPTION:${description}`,
+      `LOCATION:${location}`,
+      `URL:${mapUrl}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-P1D",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Besok resepsi Ahmad & Anitalia",
+      "END:VALARM",
+      "END:VEVENT",
+    ].join("\r\n"),
+  ];
+  const calendar = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Ahmad Rifa'i & Anitalia//Undangan Pernikahan//ID",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    ...events,
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const fileUrl = URL.createObjectURL(new Blob([calendar], { type: "text/calendar;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = fileUrl;
+  link.download = "Ahmad-Rifai-Anitalia-Kalender.ics";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1_000);
+}
 
 const galleryImages = [
   { src: "/wedding/DSCF0044.jpg", alt: "Potret pasangan dengan dekorasi bunga" },
@@ -41,7 +106,7 @@ function getCountdown(now: number): Countdown | null {
   };
 }
 
-function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "next" | "spark" | "copy"; className?: string }) {
+function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "next" | "spark" | "copy" | "calendar" | "music" | "pause"; className?: string }) {
   const shared = {
     className,
     viewBox: "0 0 24 24",
@@ -67,6 +132,15 @@ function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "
   }
   if (name === "copy") {
     return <svg {...shared}><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>;
+  }
+  if (name === "calendar") {
+    return <svg {...shared}><rect x="3.5" y="5" width="17" height="16" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" /></svg>;
+  }
+  if (name === "music") {
+    return <svg {...shared}><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>;
+  }
+  if (name === "pause") {
+    return <svg {...shared}><path d="M8 5v14M16 5v14" /></svg>;
   }
   return <svg {...shared}><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8-1.8 5.7-1.8-5.7-5.7-1.8L10.2 9 12 3.5Z" /><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" /></svg>;
 }
@@ -180,6 +254,22 @@ function CountdownSection() {
   );
 }
 
+function VerseSection() {
+  return (
+    <section className="verse-section" aria-label="Ayat tentang pasangan dan kasih sayang">
+      <div className="section-shell verse-shell">
+        <Reveal className="verse-panel">
+          <SectionEyebrow>SAKINAH · MAWADDAH · RAHMAH</SectionEyebrow>
+          <p className="verse-arabic" lang="ar" dir="rtl">{verseArabic}</p>
+          <span className="verse-ornament" aria-hidden="true">✳</span>
+          <p className="verse-translation">{verseTranslation}</p>
+          <p className="verse-reference">QS. AR-RŪM · 21</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function CoupleCard({
   eyebrow,
   name,
@@ -218,6 +308,32 @@ function EventCard({ number, title, time, note }: { number: string; title: strin
         <span className="event-timezone">WIB</span>
       </div>
     </article>
+  );
+}
+
+function CalendarAction() {
+  const [downloaded, setDownloaded] = useState(false);
+  const resetTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
+  }, []);
+
+  const saveCalendar = () => {
+    downloadCalendarFile();
+    setDownloaded(true);
+    if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setDownloaded(false), 3_000);
+  };
+
+  return (
+    <Reveal className="calendar-action">
+      <button className="calendar-button" type="button" onClick={saveCalendar} aria-label="Simpan akad dan resepsi ke kalender dengan pengingat sehari sebelumnya">
+        <span className="calendar-button-icon"><Icon name="calendar" /></span>
+        <span className="calendar-button-copy"><strong>{downloaded ? "File kalender berhasil diunduh" : "Ingatkan saya di kalender"}</strong><small>Akad &amp; resepsi · pengingat sehari sebelumnya</small></span>
+        <Icon name="next" className="calendar-button-arrow" />
+      </button>
+    </Reveal>
   );
 }
 
@@ -300,6 +416,7 @@ function AccountCard({
         <span className="account-role">{role}</span>
         <span className="account-bank"><span className="account-bank-mark" aria-hidden="true">✳</span>BCA</span>
       </div>
+      <span className="account-chip" aria-hidden="true"><i /><b /></span>
       <div className="account-number-group">
         <span className="account-number-label">NOMOR REKENING</span>
         <p className="account-number" aria-label={`Nomor rekening ${number}`}>{formattedNumber}</p>
@@ -384,7 +501,7 @@ function GiftSection() {
   );
 }
 
-function PageNavigation() {
+function PageNavigation({ musicPlaying, onToggleMusic }: { musicPlaying: boolean; onToggleMusic: () => void }) {
   return (
     <>
       <header className="site-header">
@@ -395,25 +512,31 @@ function PageNavigation() {
           <a href="#galeri">Galeri</a>
           <a href="#hadiah">Hadiah</a>
         </nav>
-        <a className="header-date" href="#acara">27 DES · SEMARANG</a>
+        <div className="header-tools">
+          <a className="header-date" href="#acara">27 DES · SEMARANG</a>
+          <button className="music-toggle" type="button" onClick={onToggleMusic} aria-label={musicPlaying ? "Jeda musik latar" : "Putar musik latar"} aria-pressed={musicPlaying} title={musicPlaying ? "Jeda musik" : "Putar musik"}>
+            <Icon name={musicPlaying ? "pause" : "music"} />
+            <span className="music-toggle-label">{musicPlaying ? "Jeda musik" : "Musik"}</span>
+          </button>
+        </div>
       </header>
       <nav className="mobile-navigation" aria-label="Navigasi undangan">
         <a href="#pasangan">Mempelai</a>
-        <a href="#acara"><span className="nav-dot" aria-hidden="true" />Acara</a>
-        <a href="#galeri"><span className="nav-dot" aria-hidden="true" />Galeri</a>
-        <a href="#hadiah"><span className="nav-dot" aria-hidden="true" />Hadiah</a>
+        <a href="#acara">Acara</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#hadiah">Hadiah</a>
       </nav>
     </>
   );
 }
 
-function InvitationContent({ guest }: { guest: string }) {
+function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: string; musicPlaying: boolean; onToggleMusic: () => void }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const closeLightbox = () => setLightboxIndex(null);
 
   return (
     <div className="invitation-content" id="top">
-      <PageNavigation />
+      <PageNavigation musicPlaying={musicPlaying} onToggleMusic={onToggleMusic} />
       <main>
         <section className="intro-section section-anchor" id="pengantar">
           <div className="intro-orbit intro-orbit--one" aria-hidden="true" />
@@ -448,7 +571,7 @@ function InvitationContent({ guest }: { guest: string }) {
               <Reveal className="couple-reveal couple-reveal--bride">
                 <CoupleCard
                   eyebrow="MEMPELAI WANITA"
-                  name={<>drg. Anitalia<br />Sukma Permata Sari</>}
+                  name={<>drg. Anitalia Sukma Permata Sari</>}
                   side="bride"
                   parents={<>Putri dari<br /><strong>Bapak Badrus Soleh (Alm.)</strong><br />&amp; <strong>Ibu Hj. Nur Hidayah</strong></>}
                 />
@@ -457,6 +580,8 @@ function InvitationContent({ guest }: { guest: string }) {
             <Reveal className="couple-footnote"><span aria-hidden="true">✳</span> Dengan doa dan restu keluarga</Reveal>
           </div>
         </section>
+
+        <VerseSection />
 
         <CountdownSection />
 
@@ -482,9 +607,10 @@ function InvitationContent({ guest }: { guest: string }) {
                 <span className="venue-icon"><Icon name="pin" /></span>
                 <div><p className="venue-label">TEMPAT ACARA</p><h3>Bale Agung <span>·</span> Dusun Semilir</h3></div>
               </div>
-              <p className="venue-address">Jl. Soekarno-Hatta No. 49, Ngemple, Bawen, Kabupaten Semarang, Jawa Tengah 50661</p>
+              <p className="venue-address">{venueAddress}</p>
               <a className="map-button" href={mapUrl} target="_blank" rel="noreferrer"><Icon name="pin" /><span>Buka Google Maps</span></a>
             </Reveal>
+            <CalendarAction />
           </div>
         </section>
 
@@ -498,19 +624,18 @@ function InvitationContent({ guest }: { guest: string }) {
             <div className="gallery-grid gallery-grid--preview">
               {galleryImages.slice(0, 4).map((image, index) => (
                 <Reveal className="gallery-reveal" key={image.src}>
-                  <button className={index % 5 === 1 ? "gallery-card gallery-card--wide" : index % 5 === 0 ? "gallery-card gallery-card--tall" : "gallery-card"} type="button" onClick={() => setLightboxIndex(index)} aria-label={"Buka foto " + (index + 1) + ": " + image.alt}>
+                  <button className={"gallery-card" + (index === 3 ? " gallery-card--teaser" : "")} type="button" onClick={() => setLightboxIndex(index)} aria-label={index === 3 ? `Lihat selengkapnya, ${galleryImages.length - 4} foto lainnya` : "Buka foto " + (index + 1) + ": " + image.alt}>
                     <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 640px) 48vw, (max-width: 1100px) 31vw, 24vw" className="gallery-image" loading="lazy" />
-                    <span className="gallery-open" aria-hidden="true"><span>+</span></span>
+                    {index === 3 ? (
+                      <span className="gallery-teaser-overlay" aria-hidden="true"><span className="gallery-teaser-count">+{galleryImages.length - 4}</span><span>Lihat selengkapnya</span></span>
+                    ) : (
+                      <span className="gallery-open" aria-hidden="true"><span>+</span></span>
+                    )}
                   </button>
                 </Reveal>
               ))}
             </div>
-            <div className="gallery-actions">
-              <p className="gallery-note">Pilih foto lalu geser untuk menjelajahi seluruh koleksi.</p>
-              <button className="gallery-all-button" type="button" onClick={() => setLightboxIndex(0)} aria-label={`Buka seluruh galeri, ${galleryImages.length} foto`}>
-                <span>Lihat semua foto</span><span className="gallery-all-count">{galleryImages.length}</span><Icon name="next" />
-              </button>
-            </div>
+            <p className="gallery-note">Empat potret pilihan. Buka foto terakhir untuk menelusuri seluruh koleksi.</p>
           </div>
         </section>
 
@@ -537,8 +662,10 @@ function InvitationContent({ guest }: { guest: string }) {
 export default function WeddingInvitation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
   const [guest, setGuest] = useState("Bapak/Ibu/Saudara/i");
   const openTimer = useRef<number | null>(null);
+  const musicRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     const recipient = new URLSearchParams(window.location.search).get("to");
@@ -553,8 +680,24 @@ export default function WeddingInvitation() {
     return () => { document.body.style.overflow = ""; };
   }, [isOpen]);
 
+  const toggleMusic = () => {
+    const audio = musicRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      void audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    } else {
+      audio.pause();
+      setMusicPlaying(false);
+    }
+  };
+
   const openInvitation = () => {
     if (isOpening) return;
+    const audio = musicRef.current;
+    if (audio) {
+      audio.volume = 0.26;
+      void audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    }
     setIsOpening(true);
     openTimer.current = window.setTimeout(() => {
       setIsOpen(true);
@@ -562,6 +705,11 @@ export default function WeddingInvitation() {
     }, 620);
   };
 
-  if (!isOpen) return <Cover guest={guest} opening={isOpening} onOpen={openInvitation} />;
-  return <InvitationContent guest={guest} />;
+  return (
+    <>
+      {/* Romantic Wedding Background Music by ViacheslavStarostin, via Pixabay (Pixabay Content License). */}
+      <audio className="wedding-audio" ref={musicRef} src="/music/romantic-wedding.mp3" loop preload="none" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
+      {!isOpen ? <Cover guest={guest} opening={isOpening} onOpen={openInvitation} /> : <InvitationContent guest={guest} musicPlaying={musicPlaying} onToggleMusic={toggleMusic} />}
+    </>
+  );
 }
