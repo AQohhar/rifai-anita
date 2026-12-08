@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode, type TouchEvent } from "react";
 
 const weddingDate = new Date("2026-12-27T08:00:00+07:00").getTime();
 const mapUrl = "https://maps.app.goo.gl/L9G3AuZfgRUU8HW17";
@@ -14,12 +14,12 @@ const googleCalendarParams = new URLSearchParams({
   action: "TEMPLATE",
   text: "Akad & Resepsi Pernikahan — Ahmad Rifa'i & Anitalia",
   dates: "20261227T010000Z/20261227T050000Z",
-  stz: "Asia/Jakarta",
-  etz: "Asia/Jakarta",
   details: `Akad Nikah: Minggu, 27 Desember 2026 pukul 08.00 WIB.\nResepsi Nikah: Minggu, 27 Desember 2026 pukul 10.00–12.00 WIB.\n\n${venueName}\n${venueAddress}\nPeta lokasi: ${mapUrl}`,
   location: `${venueName}, ${venueAddress}`,
+  sf: "true",
+  output: "xml",
 });
-const googleCalendarUrl = `https://calendar.google.com/calendar/r/eventedit?${googleCalendarParams.toString()}`;
+const googleCalendarUrl = `https://calendar.google.com/calendar/render?${googleCalendarParams.toString()}`;
 
 const galleryImages = [
   { src: "/wedding/DSCF0044.jpg", alt: "Potret pasangan dengan dekorasi bunga" },
@@ -277,7 +277,7 @@ function CalendarAction() {
     <Reveal className="calendar-action">
       <a className="calendar-button" href={googleCalendarUrl} target="_blank" rel="noopener noreferrer" aria-label="Tambahkan akad dan resepsi ke Google Calendar">
         <span className="calendar-button-icon"><Icon name="calendar" /></span>
-        <span className="calendar-button-copy"><strong>Tambahkan ke Google Calendar</strong><small>Akad 08.00 · resepsi 10.00–12.00 WIB</small></span>
+        <span className="calendar-button-copy"><strong>Ingatkan saya di Google Calendar</strong><small>Agenda terisi otomatis · tinggal simpan</small></span>
         <Icon name="next" className="calendar-button-arrow" />
       </a>
     </Reveal>
@@ -515,6 +515,137 @@ function GiftSection() {
   );
 }
 
+type WeddingWish = { id: string; name: string; message: string; createdAt: string };
+const wishesStorageKey = "ahmad-anitalia-wishes-v1";
+
+function WishesSection() {
+  const [wishes, setWishes] = useState<WeddingWish[]>([]);
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+  const [notice, setNotice] = useState("");
+  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(wishesStorageKey);
+      if (!stored) return;
+      const parsed: unknown = JSON.parse(stored);
+      if (Array.isArray(parsed)) {
+        setWishes(parsed.filter((wish): wish is WeddingWish =>
+          typeof wish?.id === "string" && typeof wish?.name === "string" &&
+          typeof wish?.message === "string" && typeof wish?.createdAt === "string"
+        ));
+      }
+    } catch {
+      setWishes([]);
+    }
+  }, []);
+
+  const submitWish = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedMessage = message.trim();
+    if (!trimmedName || !trimmedMessage) {
+      setNotice("Mohon isi nama dan ucapan terlebih dahulu.");
+      return;
+    }
+
+    const wish: WeddingWish = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      name: trimmedName.slice(0, 70),
+      message: trimmedMessage.slice(0, 500),
+      createdAt: new Date().toISOString(),
+    };
+    const nextWishes = [wish, ...wishes].slice(0, 50);
+    setWishes(nextWishes);
+    try {
+      window.localStorage.setItem(wishesStorageKey, JSON.stringify(nextWishes));
+      setNotice("Terima kasih, ucapan Anda sudah tercatat.");
+    } catch {
+      setNotice("Ucapan tampil di halaman ini, tetapi tidak tersimpan pada perangkat.");
+    }
+    setName("");
+    setMessage("");
+  };
+
+  const visibleWishes = showAll ? wishes : wishes.slice(0, 4);
+
+  return (
+    <section className="wishes-section section-anchor" id="ucapan">
+      <div className="section-shell wishes-shell">
+        <Reveal className="wishes-heading">
+          <SectionEyebrow>WISHES</SectionEyebrow>
+          <h2 className="section-heading">Ucapan &amp; Doa</h2>
+          <p className="section-description">Sampaikan harapan terbaik untuk perjalanan baru Ahmad dan Anitalia.</p>
+        </Reveal>
+        <Reveal className="wishes-panel">
+          <form className="wishes-form" onSubmit={submitWish}>
+            <div className="wishes-field">
+              <label htmlFor="wish-name">Nama</label>
+              <input
+                id="wish-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                maxLength={70}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Nama Anda"
+                required
+              />
+            </div>
+            <div className="wishes-field">
+              <label htmlFor="wish-message">Ucapan selamat &amp; doa</label>
+              <textarea
+                id="wish-message"
+                name="message"
+                rows={4}
+                maxLength={500}
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder="Tuliskan doa terbaik untuk kedua mempelai…"
+                required
+              />
+            </div>
+            <div className="wishes-form-footer">
+              <span>{message.length}/500</span>
+              <button className="wishes-submit" type="submit">Kirim ucapan <span aria-hidden="true">↗</span></button>
+            </div>
+            <p className="wishes-notice" role="status" aria-live="polite">{notice}</p>
+          </form>
+          <div className="wishes-list" aria-live="polite">
+            <div className="wishes-list-heading">
+              <div><SectionEyebrow>DOA UNTUK KAMI</SectionEyebrow><h3>Ucapan dari keluarga &amp; sahabat</h3></div>
+              <span className="wishes-count">{wishes.length.toString().padStart(2, "0")}</span>
+            </div>
+            {visibleWishes.length > 0 ? (
+              <div className="wishes-items">
+                {visibleWishes.map((wish) => (
+                  <article className="wish-item" key={wish.id}>
+                    <span className="wish-initial" aria-hidden="true">{wish.name.trim().charAt(0).toUpperCase()}</span>
+                    <div className="wish-copy">
+                      <div className="wish-byline"><strong>{wish.name}</strong><time dateTime={wish.createdAt}>{new Date(wish.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</time></div>
+                      <p>{wish.message}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="wishes-empty">Belum ada ucapan. Jadilah yang pertama mengirimkan doa.</p>
+            )}
+            {wishes.length > 4 && (
+              <button className="wishes-more" type="button" onClick={() => setShowAll((current) => !current)}>
+                {showAll ? "Tampilkan lebih sedikit" : "Lihat semua ucapan"}
+              </button>
+            )}
+          </div>
+          <p className="wishes-storage-note">Ucapan saat ini tersimpan pada perangkat ini. Sinkronisasi untuk semua tamu memerlukan koneksi Firebase.</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function PageNavigation({ musicPlaying, onToggleMusic }: { musicPlaying: boolean; onToggleMusic: () => void }) {
   return (
     <>
@@ -645,6 +776,8 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
         <GallerySection selectedIndex={selectedGalleryIndex} onSelect={selectGallery} onOpen={openGalleryPhoto} />
 
         <GiftSection />
+
+        <WishesSection />
 
         <section className="closing-section">
           <div className="closing-inner">
