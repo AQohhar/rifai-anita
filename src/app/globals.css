@@ -1833,7 +1833,7 @@ a:focus-visible {
   }
 
   .event-time-block {
-    min-width: 0;
+    min-width: 132px;
     padding-left: 14px;
   }
 
@@ -2092,6 +2092,7 @@ a:focus-visible {
   }
 
   .event-time-block {
+    min-width: 112px;
     padding-left: 10px;
   }
 
