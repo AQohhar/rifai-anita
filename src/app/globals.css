@@ -2683,3 +2683,436 @@ a:focus-visible {
     display: none;
   }
 }
+
+/* Portrait led profiles and a selected image gallery with a swipeable rail. */
+.couple-card {
+  text-align: left;
+}
+
+.couple-profile-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 102px;
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 18px);
+  min-height: 210px;
+}
+
+.couple-profile-copy {
+  min-width: 0;
+}
+
+.couple-profile-copy .couple-role {
+  text-align: left;
+}
+
+.couple-profile-copy .couple-name,
+.couple-card--groom .couple-profile-copy .couple-name,
+.couple-card--bride .couple-profile-copy .couple-name {
+  width: auto;
+  max-width: none;
+  margin: 13px 0 0;
+  font-size: clamp(1.25rem, 1.6vw, 1.45rem);
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+.couple-degree {
+  display: inline;
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.couple-profile-copy .couple-rule {
+  margin: 17px 0 11px;
+}
+
+.couple-profile-copy .couple-parents {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.couple-portrait-set {
+  position: relative;
+  width: 102px;
+  height: 150px;
+  justify-self: end;
+}
+
+.couple-portrait {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border: 3px solid var(--paper-bright);
+  background: #d8d6ca;
+  box-shadow: 0 8px 20px rgba(27, 44, 37, 0.16);
+}
+
+.couple-portrait-image {
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.couple-portrait-set--groom .couple-portrait {
+  inset: 0 7px;
+  border-radius: 58px 58px 2px 2px;
+}
+
+.couple-portrait-set--bride .couple-portrait {
+  width: 69px;
+  height: 112px;
+  border-radius: 48px 48px 2px 2px;
+}
+
+.couple-portrait-set--bride .couple-portrait--1 {
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.couple-portrait-set--bride .couple-portrait--2 {
+  right: 0;
+  bottom: 0;
+}
+
+.gallery-showcase {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.gallery-feature-reveal {
+  min-width: 0;
+}
+
+.gallery-featured {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(28, 48, 41, 0.16);
+  background: #d7dcd6;
+  cursor: zoom-in;
+}
+
+.gallery-featured-image {
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 800ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.gallery-featured:hover .gallery-featured-image,
+.gallery-featured:focus-visible .gallery-featured-image {
+  transform: scale(1.025);
+}
+
+.gallery-featured-shade {
+  position: absolute;
+  inset: 28% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(12, 23, 19, 0.72));
+  pointer-events: none;
+}
+
+.gallery-featured-meta {
+  position: absolute;
+  right: clamp(18px, 4vw, 38px);
+  bottom: clamp(18px, 4vw, 34px);
+  left: clamp(18px, 4vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #fffdf8;
+  pointer-events: none;
+  text-align: left;
+}
+
+.gallery-featured-meta > span {
+  color: #e1c5ad;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.gallery-featured-meta strong {
+  max-width: 620px;
+  font-family: "PlayfairDisplay", Georgia, serif;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.18;
+}
+
+.gallery-featured-open {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 253, 248, 0.68);
+  border-radius: 50%;
+  color: #fffdf8;
+  background: rgba(12, 23, 19, 0.2);
+  pointer-events: none;
+}
+
+.gallery-featured-open svg {
+  width: 19px;
+  height: 19px;
+}
+
+.gallery-featured:focus-visible,
+.gallery-thumbnail:focus-visible,
+.gallery-selection-controls button:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+.gallery-selection-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 22px 0 16px;
+}
+
+.gallery-selection-copy {
+  min-width: 0;
+}
+
+.gallery-selection-label {
+  color: var(--copper);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.gallery-selection-copy h3 {
+  margin: 5px 0 0;
+  color: var(--forest);
+  font-family: "PlayfairDisplay", Georgia, serif;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.gallery-selection-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.gallery-selection-controls button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(28, 48, 41, 0.22);
+  border-radius: 50%;
+  color: var(--forest);
+  background: transparent;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.gallery-selection-controls button:hover {
+  border-color: var(--forest);
+  color: #fffdf8;
+  background: var(--forest);
+}
+
+.gallery-selection-controls svg {
+  width: 19px;
+  height: 19px;
+}
+
+.gallery-thumbnail-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+}
+
+.gallery-thumbnail-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-thumbnail {
+  position: relative;
+  display: block;
+  flex: 0 0 clamp(80px, 9vw, 110px);
+  overflow: hidden;
+  padding: 0 0 5px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+
+.gallery-thumbnail-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.88;
+  overflow: hidden;
+  background: #d7dcd6;
+}
+
+.gallery-thumbnail-photo {
+  object-fit: cover;
+  transition: transform 350ms ease, filter 250ms ease;
+}
+
+.gallery-thumbnail:hover .gallery-thumbnail-photo {
+  transform: scale(1.04);
+}
+
+.gallery-thumbnail:not(.gallery-thumbnail--active) .gallery-thumbnail-photo {
+  filter: saturate(0.78);
+}
+
+.gallery-thumbnail--active {
+  border-bottom-color: var(--copper);
+}
+
+.gallery-thumbnail--active .gallery-thumbnail-image {
+  outline: 1px solid rgba(28, 48, 41, 0.65);
+  outline-offset: -1px;
+}
+
+.gallery-thumbnail-index {
+  position: absolute;
+  right: 6px;
+  bottom: 11px;
+  color: #fffdf8;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.gallery-section .gallery-note {
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.account-bank-logo {
+  display: block;
+  width: 104px;
+  height: 74px;
+  flex: 0 0 104px;
+  object-fit: contain;
+}
+
+.gift-brand-credit {
+  max-width: 720px;
+  margin: 24px auto 0;
+  color: rgba(248, 248, 243, 0.58);
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.gift-brand-credit a {
+  color: var(--copper-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .couple-profile-row {
+    grid-template-columns: minmax(0, 1fr) 90px;
+    min-height: 174px;
+    gap: 12px;
+  }
+
+  .couple-profile-copy .couple-name,
+  .couple-card--groom .couple-profile-copy .couple-name,
+  .couple-card--bride .couple-profile-copy .couple-name {
+    font-size: clamp(1.18rem, 5.2vw, 1.42rem);
+  }
+
+  .couple-profile-copy .couple-parents {
+    font-size: 11px;
+  }
+
+  .couple-portrait-set {
+    width: 90px;
+    height: 140px;
+  }
+
+  .couple-portrait-set--groom .couple-portrait {
+    inset: 0 5px;
+  }
+
+  .couple-portrait-set--bride .couple-portrait {
+    width: 64px;
+    height: 105px;
+    border-width: 2px;
+  }
+
+  .gallery-featured {
+    aspect-ratio: 1.2;
+  }
+
+  .gallery-thumbnail {
+    flex-basis: 82px;
+  }
+
+  .gallery-thumbnail-rail {
+    gap: 9px;
+  }
+
+  .account-bank-logo {
+    width: 92px;
+    height: 66px;
+    flex-basis: 92px;
+  }
+}
+
+@media (max-width: 360px) {
+  .couple-profile-row {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    min-height: 162px;
+    gap: 9px;
+  }
+
+  .couple-card {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .couple-profile-copy .couple-name,
+  .couple-card--groom .couple-profile-copy .couple-name,
+  .couple-card--bride .couple-profile-copy .couple-name {
+    font-size: 1.12rem;
+  }
+
+  .couple-portrait-set {
+    width: 76px;
+    height: 124px;
+  }
+
+  .couple-portrait-set--bride .couple-portrait {
+    width: 55px;
+    height: 91px;
+  }
+
+  .gallery-featured {
+    aspect-ratio: 1.05;
+  }
+
+  .gallery-selection-row {
+    gap: 10px;
+  }
+
+  .gallery-selection-controls button {
+    width: 38px;
+    height: 38px;
+  }
+}

@@ -77,7 +77,6 @@ const galleryImages = [
   { src: "/wedding/DSCF0105.jpg", alt: "Potret pasangan dalam suasana yang hangat" },
   { src: "/wedding/DSCF0110.jpg", alt: "Potret pasangan bersama" },
   { src: "/wedding/DSCF0113.jpg", alt: "Potret berdua dengan dekorasi bunga" },
-  { src: "/wedding/DSCF0117.jpg", alt: "Potret Anitalia dalam busana putih" },
   { src: "/wedding/DSCF0157.jpg", alt: "Siluet pasangan dalam sorot cahaya" },
   { src: "/wedding/DSCF0184.jpg", alt: "Potret pasangan di depan tirai putih" },
   { src: "/wedding/DSCF0187.jpg", alt: "Potret pasangan dalam busana pernikahan" },
@@ -90,7 +89,6 @@ const galleryImages = [
   { src: "/wedding/HMZ01478.JPG", alt: "Momen berdua di sebuah meja" },
   { src: "/wedding/HMZ01591.JPG", alt: "Potret pasangan di area interior" },
   { src: "/wedding/HMZ01614.JPG", alt: "Momen kebersamaan di tangga" },
-  { src: "/wedding/HMZ01617.JPG", alt: "Potret pasangan di dalam ruang" },
 ];
 
 type Countdown = { days: number; hours: number; minutes: number; seconds: number };
@@ -274,19 +272,32 @@ function CoupleCard({
   eyebrow,
   name,
   parents,
+  portraits,
   side,
 }: {
   eyebrow: string;
   name: ReactNode;
   parents: ReactNode;
+  portraits: { src: string; alt: string }[];
   side: "groom" | "bride";
 }) {
   return (
     <article className={"couple-card couple-card--" + side}>
-      <p className="couple-role">{eyebrow}</p>
-      <h3 className="couple-name">{name}</h3>
-      <div className="couple-rule" aria-hidden="true"><span /></div>
-      <p className="couple-parents">{parents}</p>
+      <div className="couple-profile-row">
+        <div className="couple-profile-copy">
+          <p className="couple-role">{eyebrow}</p>
+          <h3 className="couple-name">{name}</h3>
+          <div className="couple-rule" aria-hidden="true"><span /></div>
+          <p className="couple-parents">{parents}</p>
+        </div>
+        <div className={`couple-portrait-set couple-portrait-set--${side}`} role="group" aria-label={`Potret ${eyebrow.toLowerCase()}`}>
+          {portraits.map((portrait, index) => (
+            <span className={`couple-portrait couple-portrait--${index + 1}`} key={portrait.src}>
+              <Image src={portrait.src} alt={portrait.alt} fill unoptimized sizes="(max-width: 760px) 24vw, 140px" className="couple-portrait-image" />
+            </span>
+          ))}
+        </div>
+      </div>
     </article>
   );
 }
@@ -391,6 +402,84 @@ function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => 
   );
 }
 
+function GallerySection({
+  selectedIndex,
+  onSelect,
+  onOpen,
+}: {
+  selectedIndex: number;
+  onSelect: (index: number) => void;
+  onOpen: (index: number) => void;
+}) {
+  const thumbnailRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const thumbnailRailRef = useRef<HTMLDivElement>(null);
+  const image = galleryImages[selectedIndex];
+  const previous = () => onSelect((selectedIndex + galleryImages.length - 1) % galleryImages.length);
+  const next = () => onSelect((selectedIndex + 1) % galleryImages.length);
+
+  useEffect(() => {
+    const rail = thumbnailRailRef.current;
+    const thumbnail = thumbnailRefs.current[selectedIndex];
+    if (!rail || !thumbnail) return;
+    const left = thumbnail.offsetLeft - (rail.clientWidth - thumbnail.clientWidth) / 2;
+    rail.scrollTo({ left, behavior: "smooth" });
+  }, [selectedIndex]);
+
+  return (
+    <section className="gallery-section section-anchor" id="galeri">
+      <div className="section-shell gallery-shell">
+        <Reveal className="gallery-heading">
+          <SectionEyebrow>FRAGMEN KEBAHAGIAAN</SectionEyebrow>
+          <h2 className="section-heading">Galeri</h2>
+          <p className="section-description">Satu kisah dalam banyak potret. Pilih foto untuk mengubah tampilan.</p>
+        </Reveal>
+        <div className="gallery-showcase">
+          <Reveal className="gallery-feature-reveal">
+            <button className="gallery-featured" type="button" onClick={() => onOpen(selectedIndex)} aria-label={`Buka foto ${selectedIndex + 1}: ${image.alt}`}>
+              <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 760px) 92vw, (max-width: 1200px) 74vw, 62vw" className="gallery-featured-image" />
+              <span className="gallery-featured-shade" aria-hidden="true" />
+              <span className="gallery-featured-meta" aria-hidden="true">
+                <span>KOLEKSI POTRET · {String(selectedIndex + 1).padStart(2, "0")} / {String(galleryImages.length).padStart(2, "0")}</span>
+                <strong>{image.alt}</strong>
+              </span>
+              <span className="gallery-featured-open" aria-hidden="true"><Icon name="spark" /></span>
+            </button>
+          </Reveal>
+          <div className="gallery-selection-row">
+            <div className="gallery-selection-copy" aria-live="polite">
+              <span className="gallery-selection-label">SEDANG DILIHAT</span>
+              <h3>{image.alt}</h3>
+            </div>
+            <div className="gallery-selection-controls" aria-label="Navigasi foto galeri">
+              <button type="button" onClick={previous} aria-label="Pilih foto sebelumnya"><Icon name="previous" /></button>
+              <button type="button" onClick={next} aria-label="Pilih foto berikutnya"><Icon name="next" /></button>
+            </div>
+          </div>
+          <div className="gallery-thumbnail-rail" ref={thumbnailRailRef} role="group" aria-label="Pilih foto galeri">
+            {galleryImages.map((item, index) => (
+              <button
+                className={`gallery-thumbnail${selectedIndex === index ? " gallery-thumbnail--active" : ""}`}
+                type="button"
+                key={item.src}
+                ref={(element) => { thumbnailRefs.current[index] = element; }}
+                onClick={() => onSelect(index)}
+                aria-label={`Tampilkan foto ${index + 1}: ${item.alt}`}
+                aria-pressed={selectedIndex === index}
+              >
+                <span className="gallery-thumbnail-image">
+                  <Image src={item.src} alt="" fill unoptimized sizes="104px" className="gallery-thumbnail-photo" loading="lazy" />
+                </span>
+                <span className="gallery-thumbnail-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              </button>
+            ))}
+          </div>
+          <p className="gallery-note">Geser deretan foto atau pilih thumbnail untuk menjelajahi seluruh koleksi.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AccountCard({
   kind,
   role,
@@ -414,7 +503,7 @@ function AccountCard({
     <article className={`account-card account-card--${kind}`}>
       <div className="account-card-top">
         <span className="account-role">{role}</span>
-        <span className="account-bank"><span className="account-bank-mark" aria-hidden="true">✳</span>BCA</span>
+        <Image src="/brand/bca-logo-white.png" alt="Logo BCA" width={180} height={127} unoptimized className="account-bank-logo" />
       </div>
       <span className="account-chip" aria-hidden="true"><i /><b /></span>
       <div className="account-number-group">
@@ -496,6 +585,7 @@ function GiftSection() {
           </Reveal>
         </div>
         <p className="gift-thanks">Terima kasih atas doa, kasih, dan perhatian Anda.</p>
+        <p className="gift-brand-credit">Logo BCA merupakan merek terdaftar milik PT Bank Central Asia Tbk. <a href="https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/brand-assets" target="_blank" rel="noreferrer">Sumber: BCA Brand Assets.</a></p>
       </div>
     </section>
   );
@@ -532,7 +622,17 @@ function PageNavigation({ musicPlaying, onToggleMusic }: { musicPlaying: boolean
 
 function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: string; musicPlaying: boolean; onToggleMusic: () => void }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
   const closeLightbox = () => setLightboxIndex(null);
+  const selectGallery = (index: number) => setSelectedGalleryIndex(index);
+  const openGalleryPhoto = (index: number) => {
+    setSelectedGalleryIndex(index);
+    setLightboxIndex(index);
+  };
+  const changeLightboxPhoto = (index: number) => {
+    setSelectedGalleryIndex(index);
+    setLightboxIndex(index);
+  };
 
   return (
     <div className="invitation-content" id="top">
@@ -564,6 +664,7 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
                   eyebrow="MEMPELAI PRIA"
                   name={<>Ahmad Rifa&apos;i, <span className="couple-degree">S.Kom., M.Kom.</span></>}
                   side="groom"
+                  portraits={[{ src: "/wedding/DSCF0133.jpg", alt: "Potret Ahmad Rifa'i" }]}
                   parents={<>Putra dari<br /><strong>Bapak Hadi Suharno, S.Pd.</strong><br />&amp; <strong>Ibu Dra. Siti Haryati</strong></>}
                 />
               </Reveal>
@@ -573,6 +674,10 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
                   eyebrow="MEMPELAI WANITA"
                   name={<>drg. Anitalia Sukma Permata Sari</>}
                   side="bride"
+                  portraits={[
+                    { src: "/wedding/DSCF0117.jpg", alt: "Potret Anitalia dalam busana putih" },
+                    { src: "/wedding/HMZ01617.JPG", alt: "Potret Anitalia di ruang bernuansa hangat" },
+                  ]}
                   parents={<>Putri dari<br /><strong>Bapak Badrus Soleh (Alm.)</strong><br />&amp; <strong>Ibu Hj. Nur Hidayah</strong></>}
                 />
               </Reveal>
@@ -614,30 +719,7 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
           </div>
         </section>
 
-        <section className="gallery-section section-anchor" id="galeri">
-          <div className="section-shell gallery-shell">
-            <Reveal className="gallery-heading">
-              <SectionEyebrow>FRAGMEN KEBAHAGIAAN</SectionEyebrow>
-              <h2 className="section-heading">Galeri</h2>
-              <p className="section-description">Simpan sejenak, kenang selamanya.</p>
-            </Reveal>
-            <div className="gallery-grid gallery-grid--preview">
-              {galleryImages.slice(0, 4).map((image, index) => (
-                <Reveal className="gallery-reveal" key={image.src}>
-                  <button className={"gallery-card" + (index === 3 ? " gallery-card--teaser" : "")} type="button" onClick={() => setLightboxIndex(index)} aria-label={index === 3 ? `Lihat selengkapnya, ${galleryImages.length - 4} foto lainnya` : "Buka foto " + (index + 1) + ": " + image.alt}>
-                    <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 640px) 48vw, (max-width: 1100px) 31vw, 24vw" className="gallery-image" loading="lazy" />
-                    {index === 3 ? (
-                      <span className="gallery-teaser-overlay" aria-hidden="true"><span className="gallery-teaser-count">+{galleryImages.length - 4}</span><span>Lihat selengkapnya</span></span>
-                    ) : (
-                      <span className="gallery-open" aria-hidden="true"><span>+</span></span>
-                    )}
-                  </button>
-                </Reveal>
-              ))}
-            </div>
-            <p className="gallery-note">Empat potret pilihan. Buka foto terakhir untuk menelusuri seluruh koleksi.</p>
-          </div>
-        </section>
+        <GallerySection selectedIndex={selectedGalleryIndex} onSelect={selectGallery} onOpen={openGalleryPhoto} />
 
         <GiftSection />
 
@@ -654,7 +736,7 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
           <footer className="site-footer"><span>27 DESEMBER 2026</span><span>SEMARANG, JAWA TENGAH</span></footer>
         </section>
       </main>
-      {lightboxIndex !== null && <Lightbox index={lightboxIndex} onClose={closeLightbox} onChange={setLightboxIndex} />}
+      {lightboxIndex !== null && <Lightbox index={lightboxIndex} onClose={closeLightbox} onChange={changeLightboxPhoto} />}
     </div>
   );
 }

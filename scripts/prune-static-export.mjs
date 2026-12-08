@@ -7,6 +7,7 @@ const outputDirectory = path.join(projectRoot, "out");
 const keepAtRoot = new Set([
   "_next",
   "404.html",
+  "brand",
   "favicon.ico",
   "font",
   "index.html",
