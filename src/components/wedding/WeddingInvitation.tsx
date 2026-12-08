@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 
 const weddingDate = new Date("2026-12-27T08:00:00+07:00").getTime();
 const mapUrl = "https://maps.app.goo.gl/L9G3AuZfgRUU8HW17";
@@ -41,7 +41,7 @@ function getCountdown(now: number): Countdown | null {
   };
 }
 
-function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "next" | "spark"; className?: string }) {
+function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "next" | "spark" | "copy"; className?: string }) {
   const shared = {
     className,
     viewBox: "0 0 24 24",
@@ -64,6 +64,9 @@ function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "
   }
   if (name === "next") {
     return <svg {...shared}><path d="m9.5 5 7 7-7 7" /></svg>;
+  }
+  if (name === "copy") {
+    return <svg {...shared}><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>;
   }
   return <svg {...shared}><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8-1.8 5.7-1.8-5.7-5.7-1.8L10.2 9 12 3.5Z" /><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" /></svg>;
 }
@@ -198,22 +201,29 @@ function CoupleCard({
   );
 }
 
-function EventCard({ title, time, note }: { title: string; time: string; note: string }) {
+function EventCard({ number, title, time, note }: { number: string; title: string; time: string; note: string }) {
   return (
     <article className="event-card">
-      <div className="event-card-top">
-        <p className="event-label">{title}</p>
-        <span className="event-spark" aria-hidden="true"><Icon name="spark" /></span>
+      <div className="event-card-copy">
+        <div className="event-card-top">
+          <span className="event-index" aria-hidden="true">{number}</span>
+          <p className="event-label">{title}</p>
+        </div>
+        <p className="event-note">{note}</p>
+        <p className="event-date">Minggu, 27 Desember 2026</p>
       </div>
-      <p className="event-time">{time}</p>
-      <p className="event-note">{note}</p>
-      <p className="event-date">Minggu, 27 Desember 2026 <span>·</span> WIB</p>
+      <div className="event-time-block" aria-label={`${title}, pukul ${time} WIB`}>
+        <span className="event-time-label">PUKUL</span>
+        <p className="event-time">{time}</p>
+        <span className="event-timezone">WIB</span>
+      </div>
     </article>
   );
 }
 
 function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => void; onChange: (nextIndex: number) => void }) {
   const image = galleryImages[index];
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -232,6 +242,17 @@ function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => 
 
   const previous = () => onChange((index + galleryImages.length - 1) % galleryImages.length);
   const next = () => onChange((index + 1) % galleryImages.length);
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+  };
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartX.current;
+    const endX = event.changedTouches[0]?.clientX;
+    touchStartX.current = null;
+    if (startX === null || endX === undefined || Math.abs(endX - startX) < 44) return;
+    if (endX < startX) next();
+    else previous();
+  };
 
   return (
     <div className="lightbox" role="dialog" aria-modal="true" aria-label="Galeri foto">
@@ -241,7 +262,7 @@ function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => 
           <span>GALERI KENANGAN</span>
           <button className="lightbox-close" type="button" onClick={onClose} aria-label="Tutup galeri"><Icon name="close" /><span>Tutup</span></button>
         </div>
-        <div className="lightbox-image-wrap">
+        <div className="lightbox-image-wrap" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 900px) 94vw, 78vw" className="lightbox-image" />
         </div>
         <div className="lightbox-controls">
@@ -254,6 +275,115 @@ function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => 
   );
 }
 
+function AccountCard({
+  kind,
+  role,
+  owner,
+  number,
+  formattedNumber,
+  copied,
+  copyFailed,
+  onCopy,
+}: {
+  kind: "groom" | "bride";
+  role: string;
+  owner: string;
+  number: string;
+  formattedNumber: string;
+  copied: boolean;
+  copyFailed: boolean;
+  onCopy: (number: string) => void;
+}) {
+  return (
+    <article className={`account-card account-card--${kind}`}>
+      <div className="account-card-top">
+        <span className="account-role">{role}</span>
+        <span className="account-bank"><span className="account-bank-mark" aria-hidden="true">✳</span>BCA</span>
+      </div>
+      <div className="account-number-group">
+        <span className="account-number-label">NOMOR REKENING</span>
+        <p className="account-number" aria-label={`Nomor rekening ${number}`}>{formattedNumber}</p>
+      </div>
+      <div className="account-card-footer">
+        <div className="account-holder">
+          <span>ATAS NAMA</span>
+          <strong>{owner}</strong>
+        </div>
+        <button className="account-copy" type="button" onClick={() => onCopy(number)} aria-label={`Salin nomor rekening BCA atas nama ${owner}`}>
+          <Icon name="copy" />
+          <span aria-live="polite">{copied ? "Tersalin" : copyFailed ? "Coba lagi" : "Salin"}</span>
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function GiftSection() {
+  const [copiedNumber, setCopiedNumber] = useState<string | null>(null);
+  const [copyErrorNumber, setCopyErrorNumber] = useState<string | null>(null);
+  const feedbackTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (feedbackTimer.current !== null) window.clearTimeout(feedbackTimer.current);
+  }, []);
+
+  const copyAccount = async (number: string) => {
+    const fallbackCopy = () => {
+      const field = document.createElement("textarea");
+      field.value = number;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("Clipboard copy failed");
+    };
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(number);
+        } catch {
+          fallbackCopy();
+        }
+      } else {
+        fallbackCopy();
+      }
+      setCopiedNumber(number);
+      setCopyErrorNumber(null);
+      if (feedbackTimer.current !== null) window.clearTimeout(feedbackTimer.current);
+      feedbackTimer.current = window.setTimeout(() => setCopiedNumber(null), 2200);
+    } catch {
+      setCopyErrorNumber(number);
+      if (feedbackTimer.current !== null) window.clearTimeout(feedbackTimer.current);
+      feedbackTimer.current = window.setTimeout(() => setCopyErrorNumber(null), 2500);
+    }
+  };
+
+  return (
+    <section className="gift-section section-anchor" id="hadiah">
+      <div className="section-shell gift-shell">
+        <Reveal className="gift-heading">
+          <SectionEyebrow>TANDA KASIH</SectionEyebrow>
+          <h2 className="section-heading">Hadiah pernikahan</h2>
+          <p className="section-description">Doa restu Anda adalah hadiah terindah. Bagi yang berkenan berbagi tanda kasih, dapat melalui rekening berikut.</p>
+        </Reveal>
+        <div className="gift-grid">
+          <Reveal>
+            <AccountCard kind="groom" role="MEMPELAI PRIA" owner="Ahmad Rifai" number="4621079144" formattedNumber="4621 0791 44" copied={copiedNumber === "4621079144"} copyFailed={copyErrorNumber === "4621079144"} onCopy={copyAccount} />
+          </Reveal>
+          <Reveal>
+            <AccountCard kind="bride" role="MEMPELAI WANITA" owner="Anitalia Sukma Permata Sari" number="3200683349" formattedNumber="3200 6833 49" copied={copiedNumber === "3200683349"} copyFailed={copyErrorNumber === "3200683349"} onCopy={copyAccount} />
+          </Reveal>
+        </div>
+        <p className="gift-thanks">Terima kasih atas doa, kasih, dan perhatian Anda.</p>
+      </div>
+    </section>
+  );
+}
+
 function PageNavigation() {
   return (
     <>
@@ -263,6 +393,7 @@ function PageNavigation() {
           <a href="#pasangan">Mempelai</a>
           <a href="#acara">Acara</a>
           <a href="#galeri">Galeri</a>
+          <a href="#hadiah">Hadiah</a>
         </nav>
         <a className="header-date" href="#acara">27 DES · SEMARANG</a>
       </header>
@@ -270,6 +401,7 @@ function PageNavigation() {
         <a href="#pasangan">Mempelai</a>
         <a href="#acara"><span className="nav-dot" aria-hidden="true" />Acara</a>
         <a href="#galeri"><span className="nav-dot" aria-hidden="true" />Galeri</a>
+        <a href="#hadiah"><span className="nav-dot" aria-hidden="true" />Hadiah</a>
       </nav>
     </>
   );
@@ -307,7 +439,7 @@ function InvitationContent({ guest }: { guest: string }) {
               <Reveal className="couple-reveal">
                 <CoupleCard
                   eyebrow="MEMPELAI PRIA"
-                  name={<>Ahmad Rifa&apos;i,<br />S.Kom., M.Kom.</>}
+                  name={<>Ahmad Rifa&apos;i, <span className="couple-degree">S.Kom., M.Kom.</span></>}
                   side="groom"
                   parents={<>Putra dari<br /><strong>Bapak Hadi Suharno, S.Pd.</strong><br />&amp; <strong>Ibu Dra. Siti Haryati</strong></>}
                 />
@@ -342,8 +474,8 @@ function InvitationContent({ guest }: { guest: string }) {
               <span className="plaque-weekday">MINGGU · 2026</span>
             </Reveal>
             <div className="event-cards">
-              <Reveal><EventCard title="Akad Nikah" time="08.00" note="Mengawali janji suci" /></Reveal>
-              <Reveal><EventCard title="Resepsi Nikah" time="10.00 – 12.00" note="Berbagi kebahagiaan bersama" /></Reveal>
+              <Reveal><EventCard number="01" title="Akad Nikah" time="08.00" note="Mengawali janji suci" /></Reveal>
+              <Reveal><EventCard number="02" title="Resepsi Nikah" time="10.00 – 12.00" note="Berbagi kebahagiaan bersama" /></Reveal>
             </div>
             <Reveal className="venue-card">
               <div className="venue-heading">
@@ -363,8 +495,8 @@ function InvitationContent({ guest }: { guest: string }) {
               <h2 className="section-heading">Galeri</h2>
               <p className="section-description">Simpan sejenak, kenang selamanya.</p>
             </Reveal>
-            <div className="gallery-grid">
-              {galleryImages.map((image, index) => (
+            <div className="gallery-grid gallery-grid--preview">
+              {galleryImages.slice(0, 4).map((image, index) => (
                 <Reveal className="gallery-reveal" key={image.src}>
                   <button className={index % 5 === 1 ? "gallery-card gallery-card--wide" : index % 5 === 0 ? "gallery-card gallery-card--tall" : "gallery-card"} type="button" onClick={() => setLightboxIndex(index)} aria-label={"Buka foto " + (index + 1) + ": " + image.alt}>
                     <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 640px) 48vw, (max-width: 1100px) 31vw, 24vw" className="gallery-image" loading="lazy" />
@@ -373,9 +505,16 @@ function InvitationContent({ guest }: { guest: string }) {
                 </Reveal>
               ))}
             </div>
-            <p className="gallery-note">Pilih foto untuk melihat lebih dekat</p>
+            <div className="gallery-actions">
+              <p className="gallery-note">Pilih foto lalu geser untuk menjelajahi seluruh koleksi.</p>
+              <button className="gallery-all-button" type="button" onClick={() => setLightboxIndex(0)} aria-label={`Buka seluruh galeri, ${galleryImages.length} foto`}>
+                <span>Lihat semua foto</span><span className="gallery-all-count">{galleryImages.length}</span><Icon name="next" />
+              </button>
+            </div>
           </div>
         </section>
+
+        <GiftSection />
 
         <section className="closing-section">
           <div className="closing-inner">
