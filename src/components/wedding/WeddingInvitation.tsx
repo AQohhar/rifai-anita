@@ -54,7 +54,7 @@ function getCountdown(now: number): Countdown | null {
   };
 }
 
-function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "next" | "spark" | "copy" | "calendar" | "music" | "pause"; className?: string }) {
+function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "next" | "down" | "spark" | "copy" | "calendar" | "music" | "pause"; className?: string }) {
   const shared = {
     className,
     viewBox: "0 0 24 24",
@@ -77,6 +77,9 @@ function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "
   }
   if (name === "next") {
     return <svg {...shared}><path d="m9.5 5 7 7-7 7" /></svg>;
+  }
+  if (name === "down") {
+    return <svg {...shared}><path d="m6 9 6 6 6-6" /></svg>;
   }
   if (name === "copy") {
     return <svg {...shared}><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>;
@@ -750,8 +753,11 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
             <h2 className="intro-heading">Dengan bahagia, kami mengundang Anda untuk menyaksikan awal perjalanan kami.</h2>
             <p className="intro-copy">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada hari pernikahan kami.</p>
             <div className="monogram-stamp" aria-label="Inisial R dan A"><span>R</span><i>&amp;</i><span>A</span></div>
+            <a className="intro-scroll-note" href="#pasangan" aria-label="Gulir ke bagian mempelai">
+              <span className="intro-scroll-button" aria-hidden="true"><Icon name="down" /></span>
+              <span className="intro-scroll-label">GULIR UNTUK MELANJUTKAN</span>
+            </a>
           </Reveal>
-          <a className="intro-scroll-note" href="#pasangan"><span className="scroll-line" aria-hidden="true" />MENGENAL KAMI</a>
         </section>
 
         <section className="couple-section section-anchor" id="pasangan">
