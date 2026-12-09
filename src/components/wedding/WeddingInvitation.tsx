@@ -54,7 +54,7 @@ function getCountdown(now: number): Countdown | null {
   };
 }
 
-function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "next" | "down" | "spark" | "copy" | "calendar" | "music" | "pause"; className?: string }) {
+function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "next" | "sun" | "moon" | "spark" | "copy" | "calendar" | "music" | "pause"; className?: string }) {
   const shared = {
     className,
     viewBox: "0 0 24 24",
@@ -78,8 +78,11 @@ function Icon({ name, className = "" }: { name: "pin" | "close" | "previous" | "
   if (name === "next") {
     return <svg {...shared}><path d="m9.5 5 7 7-7 7" /></svg>;
   }
-  if (name === "down") {
-    return <svg {...shared}><path d="m6 9 6 6 6-6" /></svg>;
+  if (name === "sun") {
+    return <svg {...shared}><circle cx="12" cy="12" r="3.5" /><path d="M12 2.5v2M12 19.5v2M4.7 4.7l1.4 1.4m11.8 11.8 1.4 1.4M2.5 12h2m15 0h2M4.7 19.3l1.4-1.4M17.9 6.1l1.4-1.4" /></svg>;
+  }
+  if (name === "moon") {
+    return <svg {...shared}><path d="M20.6 14.1A8.5 8.5 0 0 1 9.9 3.4 8.6 8.6 0 1 0 20.6 14.1Z" /></svg>;
   }
   if (name === "copy") {
     return <svg {...shared}><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>;
@@ -290,6 +293,8 @@ function CoupleCard({
           ))}
           <FloralSprig className="couple-frame-sprig couple-frame-sprig--upper" />
           <FloralSprig className="couple-frame-sprig couple-frame-sprig--lower" />
+          <FlowerMark className="couple-frame-blossom couple-frame-blossom--upper" />
+          <FlowerMark className="couple-frame-blossom couple-frame-blossom--lower" />
         </div>
         <div className="couple-profile-copy">
           <p className="couple-role">{eyebrow}</p>
@@ -696,7 +701,7 @@ function WishesSection() {
   );
 }
 
-function PageNavigation({ musicPlaying, onToggleMusic }: { musicPlaying: boolean; onToggleMusic: () => void }) {
+function PageNavigation({ theme, onToggleTheme, musicPlaying, onToggleMusic }: { theme: "light" | "dark"; onToggleTheme: () => void; musicPlaying: boolean; onToggleMusic: () => void }) {
   return (
     <>
       <header className="site-header">
@@ -709,6 +714,9 @@ function PageNavigation({ musicPlaying, onToggleMusic }: { musicPlaying: boolean
         </nav>
         <div className="header-tools">
           <a className="header-date" href="#acara">27 DES · SEMARANG</a>
+          <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"} aria-pressed={theme === "dark"} title={theme === "dark" ? "Mode terang" : "Mode gelap"}>
+            <Icon name={theme === "dark" ? "sun" : "moon"} />
+          </button>
           <button className="music-toggle" type="button" onClick={onToggleMusic} aria-label={musicPlaying ? "Jeda musik latar" : "Putar musik latar"} aria-pressed={musicPlaying} title={musicPlaying ? "Jeda musik" : "Putar musik"}>
             <Icon name={musicPlaying ? "pause" : "music"} />
             <span className="music-toggle-label">{musicPlaying ? "Jeda musik" : "Musik"}</span>
@@ -725,7 +733,7 @@ function PageNavigation({ musicPlaying, onToggleMusic }: { musicPlaying: boolean
   );
 }
 
-function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: string; musicPlaying: boolean; onToggleMusic: () => void }) {
+function InvitationContent({ guest, theme, onToggleTheme, musicPlaying, onToggleMusic }: { guest: string; theme: "light" | "dark"; onToggleTheme: () => void; musicPlaying: boolean; onToggleMusic: () => void }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
   const closeLightbox = () => setLightboxIndex(null);
@@ -741,7 +749,7 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
 
   return (
     <div className="invitation-content" id="top">
-      <PageNavigation musicPlaying={musicPlaying} onToggleMusic={onToggleMusic} />
+      <PageNavigation theme={theme} onToggleTheme={onToggleTheme} musicPlaying={musicPlaying} onToggleMusic={onToggleMusic} />
       <FloralMotion />
       <main>
         <section className="intro-section section-anchor" id="pengantar">
@@ -752,13 +760,7 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
             <p className="invitation-greeting">Kepada Yth. {guest}</p>
             <h2 className="intro-heading">Dengan bahagia, kami mengundang Anda untuk menyaksikan awal perjalanan kami.</h2>
             <p className="intro-copy">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada hari pernikahan kami.</p>
-            <div className="intro-actions">
-              <div className="monogram-stamp" aria-label="Inisial R dan A"><span>R</span><i>&amp;</i><span>A</span></div>
-              <a className="intro-scroll-note" href="#pasangan" aria-label="Gulir ke bagian mempelai">
-                <span className="intro-scroll-button" aria-hidden="true"><Icon name="down" /></span>
-                <span className="intro-scroll-label">GULIR KE BAWAH</span>
-              </a>
-            </div>
+            <div className="monogram-stamp" aria-label="Inisial R dan A"><span>R</span><i>&amp;</i><span>A</span></div>
           </Reveal>
         </section>
 
@@ -860,6 +862,7 @@ export default function WeddingInvitation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [guest, setGuest] = useState("Bapak/Ibu/Saudara/i");
   const openTimer = useRef<number | null>(null);
   const musicRef = useRef<HTMLAudioElement>(null);
@@ -867,6 +870,14 @@ export default function WeddingInvitation() {
   useEffect(() => {
     const recipient = new URLSearchParams(window.location.search).get("to");
     if (recipient?.trim()) setGuest(recipient.trim().slice(0, 90));
+    try {
+      const savedTheme = window.localStorage.getItem("ahmad-anitalia-theme");
+      const initialTheme = savedTheme === "dark" ? "dark" : "light";
+      setTheme(initialTheme);
+      document.documentElement.dataset.theme = initialTheme;
+    } catch {
+      document.documentElement.dataset.theme = "light";
+    }
     return () => {
       if (openTimer.current !== null) window.clearTimeout(openTimer.current);
     };
@@ -888,6 +899,17 @@ export default function WeddingInvitation() {
     }
   };
 
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem("ahmad-anitalia-theme", nextTheme);
+    } catch {
+      // Theme switching still works for this visit when storage is unavailable.
+    }
+  };
+
   const openInvitation = () => {
     if (isOpening) return;
     const audio = musicRef.current;
@@ -906,7 +928,7 @@ export default function WeddingInvitation() {
     <>
       {/* Romantic Wedding Background Music by ViacheslavStarostin, via Pixabay (Pixabay Content License). */}
       <audio className="wedding-audio" ref={musicRef} src="/music/romantic-wedding.mp3" loop preload="none" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
-      {!isOpen ? <Cover guest={guest} opening={isOpening} onOpen={openInvitation} /> : <InvitationContent guest={guest} musicPlaying={musicPlaying} onToggleMusic={toggleMusic} />}
+      {!isOpen ? <Cover guest={guest} opening={isOpening} onOpen={openInvitation} /> : <InvitationContent guest={guest} theme={theme} onToggleTheme={toggleTheme} musicPlaying={musicPlaying} onToggleMusic={toggleMusic} />}
     </>
   );
 }
