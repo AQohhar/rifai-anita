@@ -2755,7 +2755,7 @@ a:focus-visible {
 }
 
 .theme-picker-option:hover,
-.theme-picker-option[aria-pressed="true"] {
+.theme-picker-option:focus-within {
   color: var(--ink);
   background: var(--sage);
 }
@@ -2771,17 +2771,13 @@ a:focus-visible {
   font-size: 10px;
 }
 
-.theme-picker-option i {
-  width: 7px;
-  height: 7px;
+.theme-picker-radio {
+  width: 16px;
+  height: 16px;
   flex: 0 0 auto;
-  border-radius: 50%;
-  background: transparent;
-}
-
-.theme-picker-option[aria-pressed="true"] i {
-  background: var(--copper);
-  box-shadow: 0 0 0 3px rgba(197, 143, 108, 0.16);
+  margin: 0;
+  accent-color: var(--copper);
+  cursor: pointer;
 }
 
 .theme-toggle svg {

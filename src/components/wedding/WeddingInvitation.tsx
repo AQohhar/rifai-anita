@@ -725,20 +725,20 @@ function PageNavigation({ theme, themeMode, onToggleTheme, onSelectTheme, musicP
               <summary className="theme-picker-trigger" aria-label="Pilih pengaturan tema" title="Pilihan tema">
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m4.5 6.25 3.5 3.5 3.5-3.5" /></svg>
               </summary>
-              <div className="theme-picker-menu" role="group" aria-label="Pilihan tema tampilan">
+              <div className="theme-picker-menu" role="radiogroup" aria-label="Pilihan tema tampilan">
                 <p className="theme-picker-title">Tampilan</p>
-                <button className="theme-picker-option" type="button" aria-pressed={themeMode === "system"} onClick={(event) => { onSelectTheme("system"); event.currentTarget.closest("details")?.removeAttribute("open"); }}>
+                <label className="theme-picker-option" onClick={(event) => { if ((event.currentTarget.querySelector("input") as HTMLInputElement | null)?.checked) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
                   <span>Ikuti perangkat<small>Otomatis sesuai tema HP</small></span>
-                  <i aria-hidden="true" />
-                </button>
-                <button className="theme-picker-option" type="button" aria-pressed={themeMode === "light"} onClick={(event) => { onSelectTheme("light"); event.currentTarget.closest("details")?.removeAttribute("open"); }}>
+                  <input className="theme-picker-radio" type="radio" name="invitation-theme" checked={themeMode === "system"} onChange={(event) => { onSelectTheme("system"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
+                </label>
+                <label className="theme-picker-option" onClick={(event) => { if ((event.currentTarget.querySelector("input") as HTMLInputElement | null)?.checked) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
                   <span>Terang</span>
-                  <i aria-hidden="true" />
-                </button>
-                <button className="theme-picker-option" type="button" aria-pressed={themeMode === "dark"} onClick={(event) => { onSelectTheme("dark"); event.currentTarget.closest("details")?.removeAttribute("open"); }}>
+                  <input className="theme-picker-radio" type="radio" name="invitation-theme" checked={themeMode === "light"} onChange={(event) => { onSelectTheme("light"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
+                </label>
+                <label className="theme-picker-option" onClick={(event) => { if ((event.currentTarget.querySelector("input") as HTMLInputElement | null)?.checked) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
                   <span>Gelap</span>
-                  <i aria-hidden="true" />
-                </button>
+                  <input className="theme-picker-radio" type="radio" name="invitation-theme" checked={themeMode === "dark"} onChange={(event) => { onSelectTheme("dark"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
+                </label>
               </div>
             </details>
           </div>
