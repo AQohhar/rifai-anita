@@ -334,21 +334,68 @@ function CalendarAction() {
 function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => void; onChange: (nextIndex: number) => void }) {
   const image = galleryImages[index];
   const touchStartX = useRef<number | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const thumbnailRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const thumbnailRailRef = useRef<HTMLDivElement>(null);
+  const [autoPlay, setAutoPlay] = useState(false);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-      if (event.key === "ArrowLeft") onChange((index + galleryImages.length - 1) % galleryImages.length);
-      if (event.key === "ArrowRight") onChange((index + 1) % galleryImages.length);
-    };
-    window.addEventListener("keydown", handleKeyDown);
+    closeButtonRef.current?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus();
     };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        onChange((index + galleryImages.length - 1) % galleryImages.length);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        onChange((index + 1) % galleryImages.length);
+      }
+      if (event.key === "Tab" && panelRef.current) {
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>("button:not([disabled]):not([tabindex='-1'])");
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        if (event.shiftKey && (document.activeElement === first || !panelRef.current.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !panelRef.current.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [index, onChange, onClose]);
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const timer = window.setInterval(() => onChange((index + 1) % galleryImages.length), 4800);
+    return () => window.clearInterval(timer);
+  }, [autoPlay, index, onChange]);
+
+  useEffect(() => {
+    const rail = thumbnailRailRef.current;
+    const thumbnail = thumbnailRefs.current[index];
+    if (!rail || !thumbnail) return;
+    const left = thumbnail.offsetLeft - (rail.clientWidth - thumbnail.clientWidth) / 2;
+    rail.scrollTo({ left, behavior: "smooth" });
+  }, [index]);
 
   const previous = () => onChange((index + galleryImages.length - 1) % galleryImages.length);
   const next = () => onChange((index + 1) % galleryImages.length);
@@ -365,47 +412,53 @@ function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => 
   };
 
   return (
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label="Galeri foto">
-      <button className="lightbox-backdrop" type="button" onClick={onClose} aria-label="Tutup galeri" />
-      <div className="lightbox-panel">
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={"Galeri foto " + (index + 1) + " dari " + galleryImages.length}>
+      <button className="lightbox-backdrop" type="button" onClick={onClose} aria-label="Tutup galeri" tabIndex={-1} />
+      <div className="lightbox-panel" ref={panelRef}>
         <div className="lightbox-topline">
           <span>GALERI KENANGAN</span>
-          <button className="lightbox-close" type="button" onClick={onClose} aria-label="Tutup galeri"><Icon name="close" /><span>Tutup</span></button>
+          <span className="lightbox-counter" aria-live="polite">{String(index + 1).padStart(2, "0")} / {String(galleryImages.length).padStart(2, "0")}</span>
+          <button className="lightbox-close" type="button" onClick={onClose} aria-label="Tutup galeri" ref={closeButtonRef}><Icon name="close" /><span>Tutup</span></button>
         </div>
-        <div className="lightbox-image-wrap" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-          <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 900px) 94vw, 78vw" className="lightbox-image" />
+        <div className="lightbox-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+          <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 900px) 96vw, 84vw" className="lightbox-image" />
+          <button className="lightbox-arrow lightbox-arrow--previous" type="button" onClick={previous} aria-label="Lihat foto sebelumnya"><Icon name="previous" /></button>
+          <button className="lightbox-arrow lightbox-arrow--next" type="button" onClick={next} aria-label="Lihat foto berikutnya"><Icon name="next" /></button>
         </div>
         <div className="lightbox-controls">
-          <button type="button" className="lightbox-control" onClick={previous} aria-label="Lihat foto sebelumnya"><span>Sebelumnya</span></button>
-          <button type="button" className="lightbox-control lightbox-control--next" onClick={next} aria-label="Lihat foto berikutnya"><span>Berikutnya</span></button>
+          <button className="lightbox-play" type="button" onClick={() => setAutoPlay((playing) => !playing)} aria-pressed={autoPlay} aria-label={autoPlay ? "Jeda putar otomatis" : "Putar galeri otomatis"}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {autoPlay ? <path d="M8 5h3v14H8zM14 5h3v14h-3z" fill="currentColor" /> : <path d="M8 5v14l11-7z" fill="currentColor" />}
+            </svg>
+            <span>{autoPlay ? "Jeda otomatis" : "Putar otomatis"}</span>
+          </button>
+          <span className="lightbox-controls-hint">Geser foto atau pilih thumbnail</span>
         </div>
+        <div className="lightbox-thumbnail-rail" ref={thumbnailRailRef} role="group" aria-label="Pilih foto galeri">
+          {galleryImages.map((item, thumbnailIndex) => (
+            <button
+              className={"lightbox-thumbnail" + (index === thumbnailIndex ? " lightbox-thumbnail--active" : "")}
+              type="button"
+              key={item.src}
+              ref={(element) => { thumbnailRefs.current[thumbnailIndex] = element; }}
+              onClick={() => onChange(thumbnailIndex)}
+              aria-label={"Pilih foto " + (thumbnailIndex + 1)}
+              aria-pressed={index === thumbnailIndex}
+            >
+              <span className="lightbox-thumbnail-frame">
+                <Image src={item.src} alt="" fill unoptimized sizes="80px" className="lightbox-thumbnail-image" loading="lazy" />
+              </span>
+            </button>
+          ))}
+        </div>
+        <button className="lightbox-return" type="button" onClick={onClose}>Kembali ke undangan</button>
       </div>
     </div>
   );
 }
 
-function GallerySection({
-  selectedIndex,
-  onSelect,
-  onOpen,
-}: {
-  selectedIndex: number;
-  onSelect: (index: number) => void;
-  onOpen: (index: number) => void;
-}) {
-  const thumbnailRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const thumbnailRailRef = useRef<HTMLDivElement>(null);
-  const image = galleryImages[selectedIndex];
-  const previous = () => onSelect((selectedIndex + galleryImages.length - 1) % galleryImages.length);
-  const next = () => onSelect((selectedIndex + 1) % galleryImages.length);
-
-  useEffect(() => {
-    const rail = thumbnailRailRef.current;
-    const thumbnail = thumbnailRefs.current[selectedIndex];
-    if (!rail || !thumbnail) return;
-    const left = thumbnail.offsetLeft - (rail.clientWidth - thumbnail.clientWidth) / 2;
-    rail.scrollTo({ left, behavior: "smooth" });
-  }, [selectedIndex]);
+function GallerySection({ onOpen }: { onOpen: (index: number) => void }) {
+  const previewImages = galleryImages.slice(0, 4);
 
   return (
     <section className="gallery-section section-anchor" id="galeri">
@@ -413,40 +466,35 @@ function GallerySection({
         <Reveal className="gallery-heading">
           <SectionEyebrow>FRAGMEN KEBAHAGIAAN</SectionEyebrow>
           <h2 className="section-heading">Galeri</h2>
-          <p className="section-description">Satu kisah dalam banyak potret. Pilih foto untuk mengubah tampilan.</p>
+          <p className="section-description">Empat cuplikan kecil dari hari yang akan selalu kami kenang.</p>
         </Reveal>
-        <div className="gallery-showcase">
-          <Reveal className="gallery-feature-reveal">
-            <button className="gallery-featured" type="button" onClick={() => onOpen(selectedIndex)} aria-label={`Buka foto ${selectedIndex + 1}: ${image.alt}`}>
-              <Image src={image.src} alt={image.alt} fill unoptimized sizes="(max-width: 760px) 92vw, (max-width: 1200px) 74vw, 62vw" className="gallery-featured-image" />
-              <span className="gallery-featured-open" aria-hidden="true"><Icon name="spark" /></span>
-            </button>
-          </Reveal>
-          <div className="gallery-selection-row">
-            <div className="gallery-selection-controls" aria-label="Navigasi foto galeri">
-              <button type="button" onClick={previous} aria-label="Pilih foto sebelumnya"><Icon name="previous" /></button>
-              <button type="button" onClick={next} aria-label="Pilih foto berikutnya"><Icon name="next" /></button>
-            </div>
-          </div>
-          <div className="gallery-thumbnail-rail" ref={thumbnailRailRef} role="group" aria-label="Pilih foto galeri">
-            {galleryImages.map((item, index) => (
+        <Reveal className="gallery-preview-grid">
+          {previewImages.map((item, index) => {
+            const isTeaser = index === 3;
+            const remainingCount = galleryImages.length - 3;
+            return (
               <button
-                className={`gallery-thumbnail${selectedIndex === index ? " gallery-thumbnail--active" : ""}`}
+                className={"gallery-preview-card" + (isTeaser ? " gallery-preview-card--teaser" : "")}
                 type="button"
                 key={item.src}
-                ref={(element) => { thumbnailRefs.current[index] = element; }}
-                onClick={() => onSelect(index)}
-                aria-label={`Tampilkan foto ${index + 1}: ${item.alt}`}
-                aria-pressed={selectedIndex === index}
+                onClick={() => onOpen(index)}
+                aria-label={isTeaser ? "Buka galeri lengkap, " + remainingCount + " foto lainnya" : "Buka galeri dari foto " + (index + 1)}
               >
-                <span className="gallery-thumbnail-image">
-                  <Image src={item.src} alt="" fill unoptimized sizes="104px" className="gallery-thumbnail-photo" loading="lazy" />
+                <span className="gallery-preview-media">
+                  <Image src={item.src} alt="" fill unoptimized sizes="(max-width: 760px) 45vw, 23vw" className="gallery-preview-image" loading={index > 1 ? "lazy" : "eager"} />
                 </span>
+                {isTeaser && (
+                  <span className="gallery-preview-overlay">
+                    <strong className="gallery-preview-count">+{remainingCount}</strong>
+                    <span className="gallery-preview-more">FOTO LAINNYA</span>
+                    <span className="gallery-preview-cta">Lihat semua potret</span>
+                  </span>
+                )}
               </button>
-            ))}
-          </div>
-          <p className="gallery-note">Geser deretan foto atau pilih thumbnail untuk menjelajahi seluruh koleksi.</p>
-        </div>
+            );
+          })}
+        </Reveal>
+        <p className="gallery-preview-note">Pilih foto untuk melihat galeri lengkap.</p>
       </div>
     </section>
   );
@@ -724,17 +772,9 @@ function PageNavigation({ musicPlaying, onToggleMusic }: { musicPlaying: boolean
 
 function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: string; musicPlaying: boolean; onToggleMusic: () => void }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
   const closeLightbox = () => setLightboxIndex(null);
-  const selectGallery = (index: number) => setSelectedGalleryIndex(index);
-  const openGalleryPhoto = (index: number) => {
-    setSelectedGalleryIndex(index);
-    setLightboxIndex(index);
-  };
-  const changeLightboxPhoto = (index: number) => {
-    setSelectedGalleryIndex(index);
-    setLightboxIndex(index);
-  };
+  const openGalleryPhoto = (index: number) => setLightboxIndex(index);
+  const changeLightboxPhoto = (index: number) => setLightboxIndex(index);
 
   return (
     <div className="invitation-content" id="top">
@@ -821,7 +861,7 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
           </div>
         </section>
 
-        <GallerySection selectedIndex={selectedGalleryIndex} onSelect={selectGallery} onOpen={openGalleryPhoto} />
+        <GallerySection onOpen={openGalleryPhoto} />
 
         <GiftSection />
 
