@@ -9,6 +9,9 @@ const venueName = "Bale Agung, Dusun Semilir";
 const venueAddress = "Jl. Soekarno-Hatta No. 49, Ngemple, Bawen, Kabupaten Semarang, Jawa Tengah 50661";
 const verseArabic = "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ";
 const verseTranslation = "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.";
+type Theme = "light" | "dark";
+type ThemeMode = Theme | "system";
+const themePreferenceKey = "ahmad-anitalia-theme-preference-v2";
 
 const googleCalendarParams = new URLSearchParams({
   action: "TEMPLATE",
@@ -701,7 +704,7 @@ function WishesSection() {
   );
 }
 
-function PageNavigation({ theme, onToggleTheme, musicPlaying, onToggleMusic }: { theme: "light" | "dark"; onToggleTheme: () => void; musicPlaying: boolean; onToggleMusic: () => void }) {
+function PageNavigation({ theme, themeMode, onToggleTheme, onSelectTheme, musicPlaying, onToggleMusic }: { theme: Theme; themeMode: ThemeMode; onToggleTheme: () => void; onSelectTheme: (mode: ThemeMode) => void; musicPlaying: boolean; onToggleMusic: () => void }) {
   return (
     <>
       <header className="site-header">
@@ -714,9 +717,31 @@ function PageNavigation({ theme, onToggleTheme, musicPlaying, onToggleMusic }: {
         </nav>
         <div className="header-tools">
           <a className="header-date" href="#acara">27 DES · SEMARANG</a>
-          <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"} aria-pressed={theme === "dark"} title={theme === "dark" ? "Mode terang" : "Mode gelap"}>
-            <Icon name={theme === "dark" ? "sun" : "moon"} />
-          </button>
+          <div className="theme-control">
+            <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"} aria-pressed={theme === "dark"} title={theme === "dark" ? "Mode terang" : "Mode gelap"}>
+              <Icon name={theme === "dark" ? "sun" : "moon"} />
+            </button>
+            <details className="theme-picker">
+              <summary className="theme-picker-trigger" aria-label="Pilih pengaturan tema" title="Pilihan tema">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m4.5 6.25 3.5 3.5 3.5-3.5" /></svg>
+              </summary>
+              <div className="theme-picker-menu" role="group" aria-label="Pilihan tema tampilan">
+                <p className="theme-picker-title">Tampilan</p>
+                <button className="theme-picker-option" type="button" aria-pressed={themeMode === "system"} onClick={(event) => { onSelectTheme("system"); event.currentTarget.closest("details")?.removeAttribute("open"); }}>
+                  <span>Ikuti perangkat<small>Otomatis sesuai tema HP</small></span>
+                  <i aria-hidden="true" />
+                </button>
+                <button className="theme-picker-option" type="button" aria-pressed={themeMode === "light"} onClick={(event) => { onSelectTheme("light"); event.currentTarget.closest("details")?.removeAttribute("open"); }}>
+                  <span>Terang</span>
+                  <i aria-hidden="true" />
+                </button>
+                <button className="theme-picker-option" type="button" aria-pressed={themeMode === "dark"} onClick={(event) => { onSelectTheme("dark"); event.currentTarget.closest("details")?.removeAttribute("open"); }}>
+                  <span>Gelap</span>
+                  <i aria-hidden="true" />
+                </button>
+              </div>
+            </details>
+          </div>
           <button className="music-toggle" type="button" onClick={onToggleMusic} aria-label={musicPlaying ? "Jeda musik latar" : "Putar musik latar"} aria-pressed={musicPlaying} title={musicPlaying ? "Jeda musik" : "Putar musik"}>
             <Icon name={musicPlaying ? "pause" : "music"} />
             <span className="music-toggle-label">{musicPlaying ? "Jeda musik" : "Musik"}</span>
@@ -733,7 +758,7 @@ function PageNavigation({ theme, onToggleTheme, musicPlaying, onToggleMusic }: {
   );
 }
 
-function InvitationContent({ guest, theme, onToggleTheme, musicPlaying, onToggleMusic }: { guest: string; theme: "light" | "dark"; onToggleTheme: () => void; musicPlaying: boolean; onToggleMusic: () => void }) {
+function InvitationContent({ guest, theme, themeMode, onToggleTheme, onSelectTheme, musicPlaying, onToggleMusic }: { guest: string; theme: Theme; themeMode: ThemeMode; onToggleTheme: () => void; onSelectTheme: (mode: ThemeMode) => void; musicPlaying: boolean; onToggleMusic: () => void }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
   const closeLightbox = () => setLightboxIndex(null);
@@ -749,7 +774,7 @@ function InvitationContent({ guest, theme, onToggleTheme, musicPlaying, onToggle
 
   return (
     <div className="invitation-content" id="top">
-      <PageNavigation theme={theme} onToggleTheme={onToggleTheme} musicPlaying={musicPlaying} onToggleMusic={onToggleMusic} />
+      <PageNavigation theme={theme} themeMode={themeMode} onToggleTheme={onToggleTheme} onSelectTheme={onSelectTheme} musicPlaying={musicPlaying} onToggleMusic={onToggleMusic} />
       <FloralMotion />
       <main>
         <section className="intro-section section-anchor" id="pengantar">
@@ -862,7 +887,8 @@ export default function WeddingInvitation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<Theme>("light");
+  const [themeMode, setThemeMode] = useState<ThemeMode>("system");
   const [guest, setGuest] = useState("Bapak/Ibu/Saudara/i");
   const openTimer = useRef<number | null>(null);
   const musicRef = useRef<HTMLAudioElement>(null);
@@ -870,18 +896,32 @@ export default function WeddingInvitation() {
   useEffect(() => {
     const recipient = new URLSearchParams(window.location.search).get("to");
     if (recipient?.trim()) setGuest(recipient.trim().slice(0, 90));
-    try {
-      const savedTheme = window.localStorage.getItem("ahmad-anitalia-theme");
-      const initialTheme = savedTheme === "dark" ? "dark" : "light";
-      setTheme(initialTheme);
-      document.documentElement.dataset.theme = initialTheme;
-    } catch {
-      document.documentElement.dataset.theme = "light";
-    }
+    let savedMode: string | null = null;
+    try { savedMode = window.localStorage.getItem(themePreferenceKey); } catch { /* Theme still follows the device for this visit. */ }
+    const initialMode: ThemeMode = savedMode === "dark" || savedMode === "light" ? savedMode : "system";
+    const initialTheme: Theme = initialMode === "system"
+      ? (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : initialMode;
+    setThemeMode(initialMode);
+    setTheme(initialTheme);
+    document.documentElement.dataset.theme = initialTheme;
     return () => {
       if (openTimer.current !== null) window.clearTimeout(openTimer.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (themeMode !== "system") return;
+    const colorScheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!colorScheme) return;
+    const syncTheme = (event: MediaQueryListEvent) => {
+      const nextTheme: Theme = event.matches ? "dark" : "light";
+      setTheme(nextTheme);
+      document.documentElement.dataset.theme = nextTheme;
+    };
+    colorScheme.addEventListener("change", syncTheme);
+    return () => colorScheme.removeEventListener("change", syncTheme);
+  }, [themeMode]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "" : "hidden";
@@ -902,9 +942,25 @@ export default function WeddingInvitation() {
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
+    setThemeMode(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
     try {
-      window.localStorage.setItem("ahmad-anitalia-theme", nextTheme);
+      window.localStorage.setItem(themePreferenceKey, nextTheme);
+    } catch {
+      // Theme switching still works for this visit when storage is unavailable.
+    }
+  };
+
+  const selectTheme = (mode: ThemeMode) => {
+    const nextTheme: Theme = mode === "system"
+      ? (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : mode;
+    setThemeMode(mode);
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      if (mode === "system") window.localStorage.removeItem(themePreferenceKey);
+      else window.localStorage.setItem(themePreferenceKey, mode);
     } catch {
       // Theme switching still works for this visit when storage is unavailable.
     }
@@ -928,7 +984,7 @@ export default function WeddingInvitation() {
     <>
       {/* Romantic Wedding Background Music by ViacheslavStarostin, via Pixabay (Pixabay Content License). */}
       <audio className="wedding-audio" ref={musicRef} src="/music/romantic-wedding.mp3" loop preload="none" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
-      {!isOpen ? <Cover guest={guest} opening={isOpening} onOpen={openInvitation} /> : <InvitationContent guest={guest} theme={theme} onToggleTheme={toggleTheme} musicPlaying={musicPlaying} onToggleMusic={toggleMusic} />}
+      {!isOpen ? <Cover guest={guest} opening={isOpening} onOpen={openInvitation} /> : <InvitationContent guest={guest} theme={theme} themeMode={themeMode} onToggleTheme={toggleTheme} onSelectTheme={selectTheme} musicPlaying={musicPlaying} onToggleMusic={toggleMusic} />}
     </>
   );
 }

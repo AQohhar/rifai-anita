@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { JakartaFont } from "@/style/fonts";
 import "./globals.css";
 
@@ -24,8 +25,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" data-theme="light">
-      <body className={JakartaFont.className}>{children}</body>
+    <html lang="id" data-theme="light" suppressHydrationWarning>
+      <body className={JakartaFont.className}>
+        <Script id="wedding-theme-init" strategy="beforeInteractive">
+          {`(() => {
+            const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+            let saved = null;
+            try { saved = localStorage.getItem("ahmad-anitalia-theme-preference-v2"); } catch {}
+            document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : systemDark ? "dark" : "light";
+          })();`}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }
