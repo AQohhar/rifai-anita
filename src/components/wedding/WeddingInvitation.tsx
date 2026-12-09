@@ -124,7 +124,7 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 
 function FlowerMark({ className }: { className: string }) {
   return (
-    <svg className={className} viewBox="0 0 48 48" fill="none" focusable="false">
+    <svg className={className} viewBox="0 0 48 48" fill="none" focusable="false" aria-hidden="true">
       <g fill="currentColor">
         <ellipse cx="24" cy="11" rx="6.2" ry="9.2" />
         <ellipse cx="24" cy="11" rx="6.2" ry="9.2" transform="rotate(72 24 24)" />
@@ -133,6 +133,25 @@ function FlowerMark({ className }: { className: string }) {
         <ellipse cx="24" cy="11" rx="6.2" ry="9.2" transform="rotate(288 24 24)" />
       </g>
       <circle cx="24" cy="24" r="3.2" fill="var(--copper)" />
+    </svg>
+  );
+}
+
+function FloralSprig({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 56 72" fill="none" focusable="false" aria-hidden="true">
+      <path d="M7 68C18 57 33 40 49 12" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+      <path d="M23 52C14 52 10 48 9 41C17 42 22 46 25 51Z" fill="currentColor" fillOpacity="0.46" />
+      <path d="M34 37C42 36 46 31 47 24C39 25 35 29 33 35Z" fill="currentColor" fillOpacity="0.46" />
+      <path d="M43 22C36 20 33 16 34 10C41 12 44 16 45 21Z" fill="currentColor" fillOpacity="0.46" />
+      <g fill="currentColor">
+        <ellipse cx="49" cy="7" rx="2.7" ry="4.5" />
+        <ellipse cx="49" cy="7" rx="2.7" ry="4.5" transform="rotate(72 49 12)" />
+        <ellipse cx="49" cy="7" rx="2.7" ry="4.5" transform="rotate(144 49 12)" />
+        <ellipse cx="49" cy="7" rx="2.7" ry="4.5" transform="rotate(216 49 12)" />
+        <ellipse cx="49" cy="7" rx="2.7" ry="4.5" transform="rotate(288 49 12)" />
+      </g>
+      <circle cx="49" cy="12" r="1.5" fill="var(--copper)" />
     </svg>
   );
 }
@@ -266,6 +285,8 @@ function CoupleCard({
               <Image src={portrait.src} alt={portrait.alt} fill unoptimized sizes="(max-width: 760px) 206px, 228px" className="couple-portrait-image" />
             </span>
           ))}
+          <FloralSprig className="couple-frame-sprig couple-frame-sprig--upper" />
+          <FloralSprig className="couple-frame-sprig couple-frame-sprig--lower" />
         </div>
         <div className="couple-profile-copy">
           <p className="couple-role">{eyebrow}</p>

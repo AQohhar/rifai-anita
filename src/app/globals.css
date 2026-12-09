@@ -3125,6 +3125,30 @@ a:focus-visible {
   object-position: center 32%;
 }
 
+.couple-frame-sprig {
+  position: absolute;
+  z-index: 3;
+  width: 46px;
+  height: 59px;
+  color: rgba(197, 143, 108, 0.86);
+  filter: drop-shadow(0 2px 5px rgba(197, 143, 108, 0.13));
+  pointer-events: none;
+}
+
+.couple-frame-sprig--upper {
+  top: -12px;
+  right: -10px;
+}
+
+.couple-frame-sprig--lower {
+  bottom: -10px;
+  left: -11px;
+  width: 38px;
+  height: 49px;
+  opacity: 0.82;
+  transform: rotate(180deg);
+}
+
 .couple-portrait-set--groom .couple-portrait,
 .couple-portrait-set--bride .couple-portrait--1 {
   inset: 0;
@@ -3378,6 +3402,16 @@ a:focus-visible {
     height: 276px;
   }
 
+  .couple-frame-sprig--upper {
+    width: 40px;
+    height: 52px;
+  }
+
+  .couple-frame-sprig--lower {
+    width: 34px;
+    height: 44px;
+  }
+
   .gallery-featured {
     aspect-ratio: 1.2;
   }
@@ -3415,6 +3449,16 @@ a:focus-visible {
   .couple-portrait-set {
     width: min(100%, 190px);
     height: 254px;
+  }
+
+  .couple-frame-sprig--upper {
+    width: 37px;
+    height: 48px;
+  }
+
+  .couple-frame-sprig--lower {
+    width: 31px;
+    height: 40px;
   }
 
   .gallery-featured {
