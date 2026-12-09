@@ -1772,7 +1772,7 @@ a:focus-visible {
   display: block;
   width: clamp(20px, 2.35vw, 34px);
   height: auto;
-  color: rgba(197, 143, 108, 0.56);
+  color: rgba(197, 143, 108, 0.72);
   opacity: 0;
   filter: drop-shadow(0 4px 12px rgba(197, 143, 108, 0.12));
   animation: blossom-drift 25s ease-in-out infinite;
@@ -1938,9 +1938,9 @@ a:focus-visible {
 
 @keyframes blossom-drift {
   0% { transform: translate3d(0, -10vh, 0) rotate(-18deg); opacity: 0; }
-  12% { opacity: 0.28; }
-  52% { transform: translate3d(15px, 48vh, 0) rotate(158deg); opacity: 0.25; }
-  88% { opacity: 0.22; }
+  12% { opacity: 0.42; }
+  52% { transform: translate3d(15px, 48vh, 0) rotate(158deg); opacity: 0.38; }
+  88% { opacity: 0.34; }
   100% { transform: translate3d(-12px, 112vh, 0) rotate(326deg); opacity: 0; }
 }
 
@@ -1997,12 +1997,12 @@ a:focus-visible {
 
   .floral-motion__blossom--one {
     left: 5px;
-    width: 20px;
+    width: 24px;
   }
 
   .floral-motion__blossom--two {
     right: 5px;
-    width: 21px;
+    width: 25px;
   }
 
   .site-header {
