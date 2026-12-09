@@ -1759,6 +1759,56 @@ a:focus-visible {
   transform: translateY(0);
 }
 
+.floral-motion {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floral-motion__blossom {
+  position: absolute;
+  display: block;
+  width: clamp(20px, 2.35vw, 34px);
+  height: auto;
+  color: rgba(197, 143, 108, 0.56);
+  opacity: 0;
+  filter: drop-shadow(0 4px 12px rgba(197, 143, 108, 0.12));
+  animation: blossom-drift 25s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.floral-motion__blossom--one {
+  top: -40px;
+  left: clamp(8px, 4vw, 58px);
+  animation-duration: 28s;
+  animation-delay: -8s;
+}
+
+.floral-motion__blossom--two {
+  top: -48px;
+  right: clamp(8px, 4vw, 58px);
+  animation-duration: 25s;
+  animation-delay: -16s;
+}
+
+.floral-motion__blossom--three {
+  top: -52px;
+  left: clamp(38px, 10vw, 142px);
+  width: clamp(16px, 1.55vw, 23px);
+  animation-duration: 31s;
+  animation-delay: -21s;
+}
+
+.floral-motion__blossom--four {
+  top: -36px;
+  right: clamp(36px, 9vw, 126px);
+  width: clamp(15px, 1.4vw, 21px);
+  animation-duration: 23s;
+  animation-delay: -12s;
+}
+
 .couple-reveal:nth-child(3) .couple-card {
   transition-delay: 80ms;
 }
@@ -1886,6 +1936,14 @@ a:focus-visible {
   to { opacity: 1; }
 }
 
+@keyframes blossom-drift {
+  0% { transform: translate3d(0, -10vh, 0) rotate(-18deg); opacity: 0; }
+  12% { opacity: 0.28; }
+  52% { transform: translate3d(15px, 48vh, 0) rotate(158deg); opacity: 0.25; }
+  88% { opacity: 0.22; }
+  100% { transform: translate3d(-12px, 112vh, 0) rotate(326deg); opacity: 0; }
+}
+
 @keyframes lightbox-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1932,6 +1990,21 @@ a:focus-visible {
 }
 
 @media (max-width: 760px) {
+  .floral-motion__blossom--three,
+  .floral-motion__blossom--four {
+    display: none;
+  }
+
+  .floral-motion__blossom--one {
+    left: 5px;
+    width: 20px;
+  }
+
+  .floral-motion__blossom--two {
+    right: 5px;
+    width: 21px;
+  }
+
   .site-header {
     height: 66px;
     padding: 0 22px;
@@ -2504,6 +2577,10 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .floral-motion {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

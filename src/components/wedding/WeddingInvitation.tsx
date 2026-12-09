@@ -122,6 +122,32 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   return <div ref={elementRef} className={"reveal " + (visible ? "reveal--visible " : "") + className}>{children}</div>;
 }
 
+function FlowerMark({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" focusable="false">
+      <g fill="currentColor">
+        <ellipse cx="24" cy="11" rx="6.2" ry="9.2" />
+        <ellipse cx="24" cy="11" rx="6.2" ry="9.2" transform="rotate(72 24 24)" />
+        <ellipse cx="24" cy="11" rx="6.2" ry="9.2" transform="rotate(144 24 24)" />
+        <ellipse cx="24" cy="11" rx="6.2" ry="9.2" transform="rotate(216 24 24)" />
+        <ellipse cx="24" cy="11" rx="6.2" ry="9.2" transform="rotate(288 24 24)" />
+      </g>
+      <circle cx="24" cy="24" r="3.2" fill="var(--copper)" />
+    </svg>
+  );
+}
+
+function FloralMotion() {
+  return (
+    <div className="floral-motion" aria-hidden="true">
+      <FlowerMark className="floral-motion__blossom floral-motion__blossom--one" />
+      <FlowerMark className="floral-motion__blossom floral-motion__blossom--two" />
+      <FlowerMark className="floral-motion__blossom floral-motion__blossom--three" />
+      <FlowerMark className="floral-motion__blossom floral-motion__blossom--four" />
+    </div>
+  );
+}
+
 function SectionEyebrow({ children }: { children: ReactNode }) {
   return <p className="section-eyebrow"><span className="eyebrow-rule" aria-hidden="true" />{children}<span className="eyebrow-rule" aria-hidden="true" /></p>;
 }
@@ -692,6 +718,7 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
   return (
     <div className="invitation-content" id="top">
       <PageNavigation musicPlaying={musicPlaying} onToggleMusic={onToggleMusic} />
+      <FloralMotion />
       <main>
         <section className="intro-section section-anchor" id="pengantar">
           <div className="intro-orbit intro-orbit--one" aria-hidden="true" />
