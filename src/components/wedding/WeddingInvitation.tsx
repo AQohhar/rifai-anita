@@ -705,6 +705,31 @@ function WishesSection() {
 }
 
 function PageNavigation({ theme, themeMode, onToggleTheme, onSelectTheme, musicPlaying, onToggleMusic }: { theme: Theme; themeMode: ThemeMode; onToggleTheme: () => void; onSelectTheme: (mode: ThemeMode) => void; musicPlaying: boolean; onToggleMusic: () => void }) {
+  const [mobileNavVisible, setMobileNavVisible] = useState(true);
+
+  useEffect(() => {
+    let previousScrollY = window.scrollY;
+    let animationFrame = 0;
+    const handleScroll = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        const currentScrollY = window.scrollY;
+        const scrollDelta = currentScrollY - previousScrollY;
+        if (Math.abs(scrollDelta) >= 8) {
+          setMobileNavVisible(currentScrollY < 120 || scrollDelta < 0);
+          previousScrollY = currentScrollY;
+        }
+        animationFrame = 0;
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
   return (
     <>
       <header className="site-header">
@@ -748,7 +773,7 @@ function PageNavigation({ theme, themeMode, onToggleTheme, onSelectTheme, musicP
           </button>
         </div>
       </header>
-      <nav className="mobile-navigation" aria-label="Navigasi undangan">
+      <nav className={`mobile-navigation${mobileNavVisible ? "" : " mobile-navigation--hidden"}`} aria-label="Navigasi undangan">
         <a href="#pasangan">Mempelai</a>
         <a href="#acara">Acara</a>
         <a href="#galeri">Galeri</a>
