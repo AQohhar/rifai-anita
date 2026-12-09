@@ -2977,64 +2977,69 @@ a:focus-visible {
 
 /* Portrait led profiles and a selected image gallery with a swipeable rail. */
 .couple-card {
-  text-align: left;
+  min-height: 0;
+  padding: 36px 28px 32px;
+  text-align: center;
 }
 
 .couple-profile-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 116px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(12px, 1.4vw, 16px);
-  min-height: 204px;
+  gap: 23px;
+  min-height: 0;
 }
 
 .couple-profile-copy {
-  min-width: 0;
+  width: 100%;
+  text-align: center;
 }
 
 .couple-profile-copy .couple-role {
-  text-align: left;
+  margin-bottom: 9px;
+  text-align: center;
 }
 
 .couple-profile-copy .couple-name,
 .couple-card--groom .couple-profile-copy .couple-name,
 .couple-card--bride .couple-profile-copy .couple-name {
-  width: auto;
-  max-width: none;
-  margin: 13px 0 0;
-  font-size: clamp(1.25rem, 1.6vw, 1.45rem);
-  line-height: 1.15;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  font-size: clamp(1.4rem, 1.7vw, 1.6rem);
+  line-height: 1.18;
   white-space: normal;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
 }
 
 .couple-degree {
   display: inline;
   font-size: inherit;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .couple-profile-copy .couple-rule {
-  margin: 17px 0 11px;
+  margin: 15px auto 10px;
 }
 
 .couple-profile-copy .couple-parents {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
 .couple-portrait-set {
   position: relative;
-  width: 116px;
-  height: 174px;
-  justify-self: end;
+  width: min(100%, 228px);
+  height: 302px;
+  flex: 0 0 auto;
+  justify-self: center;
 }
 
 .couple-portrait {
   position: absolute;
   display: block;
   overflow: hidden;
-  border: 3px solid var(--paper-bright);
+  border: 4px solid var(--paper-bright);
   background: #d8d6ca;
   box-shadow: 0 8px 20px rgba(27, 44, 37, 0.16);
 }
@@ -3046,8 +3051,8 @@ a:focus-visible {
 
 .couple-portrait-set--groom .couple-portrait,
 .couple-portrait-set--bride .couple-portrait--1 {
-  inset: 0 5px;
-  border-radius: 58px 58px 2px 2px;
+  inset: 0;
+  border-radius: 120px 120px 3px 3px;
 }
 
 .gallery-showcase {
@@ -3293,29 +3298,23 @@ a:focus-visible {
 
 @media (max-width: 760px) {
   .couple-profile-row {
-    grid-template-columns: minmax(0, 1fr) 104px;
-    min-height: 184px;
-    gap: 10px;
+    gap: 20px;
   }
 
   .couple-profile-copy .couple-name,
   .couple-card--groom .couple-profile-copy .couple-name,
   .couple-card--bride .couple-profile-copy .couple-name {
-    font-size: clamp(1.18rem, 5.2vw, 1.42rem);
+    max-width: 330px;
+    font-size: clamp(1.2rem, 5vw, 1.35rem);
   }
 
   .couple-profile-copy .couple-parents {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .couple-portrait-set {
-    width: 104px;
-    height: 160px;
-  }
-
-  .couple-portrait-set--groom .couple-portrait,
-  .couple-portrait-set--bride .couple-portrait--1 {
-    inset: 0 4px;
+    width: min(100%, 206px);
+    height: 276px;
   }
 
   .gallery-featured {
@@ -3338,26 +3337,23 @@ a:focus-visible {
 }
 
 @media (max-width: 360px) {
-  .couple-profile-row {
-    grid-template-columns: minmax(0, 1fr) 86px;
-    min-height: 170px;
-    gap: 8px;
+  .couple-card {
+    padding: 25px 17px 24px;
   }
 
-  .couple-card {
-    padding-right: 15px;
-    padding-left: 15px;
+  .couple-profile-row {
+    gap: 18px;
   }
 
   .couple-profile-copy .couple-name,
   .couple-card--groom .couple-profile-copy .couple-name,
   .couple-card--bride .couple-profile-copy .couple-name {
-    font-size: 1.12rem;
+    font-size: 1.2rem;
   }
 
   .couple-portrait-set {
-    width: 86px;
-    height: 136px;
+    width: min(100%, 190px);
+    height: 254px;
   }
 
   .gallery-featured {

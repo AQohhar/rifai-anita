@@ -14,7 +14,7 @@ const googleCalendarParams = new URLSearchParams({
   action: "TEMPLATE",
   text: "Akad & Resepsi Pernikahan — Ahmad Rifa'i & Anitalia",
   dates: "20261227T010000Z/20261227T050000Z",
-  details: `Akad Nikah: Minggu, 27 Desember 2026 pukul 08.00 WIB.\nResepsi Nikah: Minggu, 27 Desember 2026 pukul 10.00–12.00 WIB.\n\n${venueName}\n${venueAddress}\nPeta lokasi: ${mapUrl}`,
+  details: `Akad Nikah: Minggu, 27 Desember 2026 pukul 08.00 WIB hingga selesai.\nResepsi Nikah: Minggu, 27 Desember 2026 pukul 10.00–12.00 WIB.\n\n${venueName}\n${venueAddress}\nPeta lokasi: ${mapUrl}`,
   location: `${venueName}, ${venueAddress}`,
   sf: "true",
   output: "xml",
@@ -183,7 +183,7 @@ function CountdownSection() {
         <div className="countdown-intro">
           <p className="countdown-kicker">MENUJU HARI BAHAGIA</p>
           <h2 className="countdown-title">Hari yang dinanti</h2>
-          <p className="countdown-caption">27 Desember 2026 · pukul 08.00 WIB</p>
+          <p className="countdown-caption">27 Desember 2026 · akad dimulai 08.00 WIB</p>
         </div>
         {remaining !== null ? (
           <div className="countdown-units" aria-label="Sisa waktu menuju akad">
@@ -234,18 +234,18 @@ function CoupleCard({
   return (
     <article className={"couple-card couple-card--" + side}>
       <div className="couple-profile-row">
+        <div className={`couple-portrait-set couple-portrait-set--${side}`} role="group" aria-label={`Potret ${eyebrow.toLowerCase()}`}>
+          {portraits.map((portrait, index) => (
+            <span className={`couple-portrait couple-portrait--${index + 1}`} key={portrait.src}>
+              <Image src={portrait.src} alt={portrait.alt} fill unoptimized sizes="(max-width: 760px) 206px, 228px" className="couple-portrait-image" />
+            </span>
+          ))}
+        </div>
         <div className="couple-profile-copy">
           <p className="couple-role">{eyebrow}</p>
           <h3 className="couple-name">{name}</h3>
           <div className="couple-rule" aria-hidden="true"><span /></div>
           <p className="couple-parents">{parents}</p>
-        </div>
-        <div className={`couple-portrait-set couple-portrait-set--${side}`} role="group" aria-label={`Potret ${eyebrow.toLowerCase()}`}>
-          {portraits.map((portrait, index) => (
-            <span className={`couple-portrait couple-portrait--${index + 1}`} key={portrait.src}>
-              <Image src={portrait.src} alt={portrait.alt} fill unoptimized sizes="(max-width: 760px) 24vw, 140px" className="couple-portrait-image" />
-            </span>
-          ))}
         </div>
       </div>
     </article>
@@ -758,7 +758,7 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
               <span className="plaque-weekday">MINGGU · 2026</span>
             </Reveal>
             <div className="event-cards">
-              <Reveal><EventCard number="01" title="Akad Nikah" time="08.00" note="Mengawali janji suci" /></Reveal>
+              <Reveal><EventCard number="01" title="Akad Nikah" time="08.00 – selesai" note="Mengawali janji suci" /></Reveal>
               <Reveal><EventCard number="02" title="Resepsi Nikah" time="10.00 – 12.00" note="Berbagi kebahagiaan bersama" /></Reveal>
             </div>
             <Reveal className="venue-card">
