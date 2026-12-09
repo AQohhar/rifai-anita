@@ -729,15 +729,15 @@ function PageNavigation({ theme, themeMode, onToggleTheme, onSelectTheme, musicP
                 <p className="theme-picker-title">Tampilan</p>
                 <label className="theme-picker-option" onClick={(event) => { if ((event.currentTarget.querySelector("input") as HTMLInputElement | null)?.checked) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
                   <span>Ikuti perangkat<small>Otomatis sesuai tema HP</small></span>
-                  <input className="theme-picker-radio" type="radio" name="invitation-theme" checked={themeMode === "system"} onChange={(event) => { onSelectTheme("system"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
+                  <input className="theme-picker-radio" type="radio" name="invitation-theme" aria-label="Ikuti perangkat, otomatis sesuai tema HP" checked={themeMode === "system"} onChange={(event) => { onSelectTheme("system"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
                 </label>
                 <label className="theme-picker-option" onClick={(event) => { if ((event.currentTarget.querySelector("input") as HTMLInputElement | null)?.checked) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
                   <span>Terang</span>
-                  <input className="theme-picker-radio" type="radio" name="invitation-theme" checked={themeMode === "light"} onChange={(event) => { onSelectTheme("light"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
+                  <input className="theme-picker-radio" type="radio" name="invitation-theme" aria-label="Tema terang" checked={themeMode === "light"} onChange={(event) => { onSelectTheme("light"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
                 </label>
                 <label className="theme-picker-option" onClick={(event) => { if ((event.currentTarget.querySelector("input") as HTMLInputElement | null)?.checked) event.currentTarget.closest("details")?.removeAttribute("open"); }}>
                   <span>Gelap</span>
-                  <input className="theme-picker-radio" type="radio" name="invitation-theme" checked={themeMode === "dark"} onChange={(event) => { onSelectTheme("dark"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
+                  <input className="theme-picker-radio" type="radio" name="invitation-theme" aria-label="Tema gelap" checked={themeMode === "dark"} onChange={(event) => { onSelectTheme("dark"); event.currentTarget.closest("details")?.removeAttribute("open"); }} />
                 </label>
               </div>
             </details>
