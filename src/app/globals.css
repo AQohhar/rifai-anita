@@ -3281,21 +3281,6 @@ a:focus-visible {
   object-fit: contain;
 }
 
-.site-credit {
-  flex: 1 0 100%;
-  color: rgba(248, 248, 243, 0.42);
-  font-size: 8px;
-  letter-spacing: 0.025em;
-  line-height: 1.5;
-  text-align: right;
-}
-
-.site-credit a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 @media (max-width: 760px) {
   .couple-profile-row {
     gap: 20px;

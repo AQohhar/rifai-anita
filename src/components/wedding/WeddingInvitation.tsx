@@ -792,7 +792,6 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
           <footer className="site-footer">
             <span>27 DESEMBER 2026</span>
             <span>SEMARANG, JAWA TENGAH</span>
-            <small className="site-credit">Logo BCA: PT Bank Central Asia Tbk · <a href="https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/brand-assets" target="_blank" rel="noreferrer">BCA Brand Assets</a></small>
           </footer>
         </section>
       </main>
