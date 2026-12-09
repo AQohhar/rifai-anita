@@ -752,11 +752,13 @@ function InvitationContent({ guest, musicPlaying, onToggleMusic }: { guest: stri
             <p className="invitation-greeting">Kepada Yth. {guest}</p>
             <h2 className="intro-heading">Dengan bahagia, kami mengundang Anda untuk menyaksikan awal perjalanan kami.</h2>
             <p className="intro-copy">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada hari pernikahan kami.</p>
-            <div className="monogram-stamp" aria-label="Inisial R dan A"><span>R</span><i>&amp;</i><span>A</span></div>
-            <a className="intro-scroll-note" href="#pasangan" aria-label="Gulir ke bagian mempelai">
-              <span className="intro-scroll-button" aria-hidden="true"><Icon name="down" /></span>
-              <span className="intro-scroll-label">GULIR UNTUK MELANJUTKAN</span>
-            </a>
+            <div className="intro-actions">
+              <div className="monogram-stamp" aria-label="Inisial R dan A"><span>R</span><i>&amp;</i><span>A</span></div>
+              <a className="intro-scroll-note" href="#pasangan" aria-label="Gulir ke bagian mempelai">
+                <span className="intro-scroll-button" aria-hidden="true"><Icon name="down" /></span>
+                <span className="intro-scroll-label">GULIR KE BAWAH</span>
+              </a>
+            </div>
           </Reveal>
         </section>
 

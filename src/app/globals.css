@@ -580,13 +580,23 @@ a:focus-visible {
   font-style: italic;
 }
 
+.intro-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 34px auto 0;
+}
+
+.intro-actions .monogram-stamp {
+  margin: 0;
+}
+
 .intro-scroll-note {
   display: flex;
   width: fit-content;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin: 30px auto 0;
+  gap: 10px;
   color: #778079;
   font-size: 9px;
   letter-spacing: 0.19em;
@@ -610,6 +620,10 @@ a:focus-visible {
   width: 18px;
   height: 18px;
   animation: scroll-arrow-nudge 1.9s ease-in-out infinite;
+}
+
+.intro-scroll-label {
+  white-space: nowrap;
 }
 
 .intro-scroll-note:hover {
@@ -2423,13 +2437,23 @@ a:focus-visible {
 
   .intro-scroll-note {
     gap: 7px;
-    margin-top: 24px;
     font-size: 8px;
   }
 
+  .intro-actions {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .intro-actions .monogram-stamp {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+
   .intro-scroll-button {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
   }
 
   .countdown-band {
@@ -3493,6 +3517,25 @@ a:focus-visible {
 @media (max-width: 360px) {
   .couple-card {
     padding: 25px 17px 24px;
+  }
+
+  .intro-actions {
+    gap: 10px;
+  }
+
+  .intro-actions .monogram-stamp {
+    width: 44px;
+    height: 44px;
+  }
+
+  .intro-scroll-note {
+    font-size: 7px;
+    letter-spacing: 0.15em;
+  }
+
+  .intro-scroll-button {
+    width: 36px;
+    height: 36px;
   }
 
   .couple-profile-row {
